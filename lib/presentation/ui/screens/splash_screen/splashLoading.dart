@@ -1,20 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/ui/onBoarding/onBoadingShared.dart';
-import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoarding1.dart';
-import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoarding2.dart';
-
-import '../../widgets/constants.dart';
-import '../../widgets/onboarding/onBoarding3.dart';
+import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoardingfinal.dart';
+import '../../../provider/onBoardingProvider.dart';
+import '../../../widgets/constants.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../authentification/auth_number_phone.dart';
+import '../onBoarding/onBoadingShared.dart';
 
-class SplashLoading extends StatefulWidget {
-  const SplashLoading({super.key});
+class SplashLoading extends StatelessWidget {
+  const SplashLoading({Key? key}) : super(key: key);
 
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (context) => OnboardingProvider(),
+      builder: (context, _) {
+        return _SplashLoadingContent();
+      },
+    );
+  }
+}
+
+class _SplashLoadingContent extends StatefulWidget {
   @override
   _SplashLoadingState createState() => _SplashLoadingState();
 }
 
-class _SplashLoadingState extends State<SplashLoading>
+class _SplashLoadingState extends State<_SplashLoadingContent>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
@@ -23,8 +35,9 @@ class _SplashLoadingState extends State<SplashLoading>
   void initState() {
     super.initState();
 
-    // Vérifie si l'utilisateur a déjà vu les pages onboarding
-    //checkOnboardingStatus();
+    final onboardingProvider = Provider.of<OnboardingProvider>(context, listen: false);
+
+    onboardingProvider.setContext(context);
 
     _animationController = AnimationController(
       vsync: this,
@@ -38,14 +51,14 @@ class _SplashLoadingState extends State<SplashLoading>
       ),
     );
 
-    // Start the animation
     _animationController.forward();
 
-    // Delay navigation by 3 seconds
     Future.delayed(const Duration(seconds: 5), () {
+      onboardingProvider.checkOnboardingStatus();
+
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => OnBoardingPage2()),
+        MaterialPageRoute(builder: (context) => OnBoardingFinal()),
       );
     });
   }
@@ -55,19 +68,6 @@ class _SplashLoadingState extends State<SplashLoading>
     _animationController.dispose();
     super.dispose();
   }
-
-/*  void checkOnboardingStatus() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    bool onboardingCompleted = prefs.getBool('onboardingCompleted') ?? false;
-
-    if (onboardingCompleted) {
-      // L'utilisateur a déjà vu les pages onboarding, naviguez vers la page d'accueil
-      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => HomeScreen()));
-    } else {
-      // L'utilisateur n'a pas encore vu les pages onboarding, naviguez vers les pages onboarding
-      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => OnboardingPages()));
-    }
-  }*/
 
   @override
   Widget build(BuildContext context) {

@@ -9,7 +9,7 @@ class OnBoardingPage2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => OnBoardingProvider(),
+      create: (context) => OnboardingProvider(),
       child: Scaffold(
         backgroundColor: colorWhite,
         body: Container(
