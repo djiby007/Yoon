@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthName.dart';
+import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthOTP.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../ui/screens/authentification/auth_number_phone.dart';
 import '../ui/screens/onBoarding/onBoadingShared.dart';
 
 class OnboardingProvider extends ChangeNotifier {
-  BuildContext? _context; // Store the context to be used for navigation
+  BuildContext? _context;
 
   void setContext(BuildContext context) {
     _context = context;
@@ -28,7 +30,9 @@ class OnboardingProvider extends ChangeNotifier {
 
   Future<void> navigateToHomeScreen() async {
     if (_context != null) {
-      Navigator.of(_context!).pushReplacement(MaterialPageRoute(builder: (context) => HomeScreen()));
+      Navigator.of(_context!).pushReplacement(MaterialPageRoute(builder: (context) => AuthName()));
+      //Navigator.of(_context!).pushReplacement(MaterialPageRoute(builder: (context) => AuthOTP()));
+
     }
   }
 

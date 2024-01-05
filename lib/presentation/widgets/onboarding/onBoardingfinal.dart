@@ -7,7 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../provider/onBoardingProvider.dart';
 import '../../ui/screens/authentification/auth_number_phone.dart';
 import '../constants.dart';
-import 'package:rounded_loading_button/rounded_loading_button.dart';
 
 
 
@@ -20,23 +19,11 @@ class OnBoardingFinal extends StatefulWidget {
 
 class _OnBoardingFinalState extends State<OnBoardingFinal> {
 
-  final RoundedLoadingButtonController _btnController1 =
-  RoundedLoadingButtonController();
-
-
-  void _doSomething(RoundedLoadingButtonController controller) async {
-    Timer(Duration(seconds: 10), () {
-      controller.success();
-    });
-  }
 
   @override
   void initState() {
     super.initState();
-    _btnController1.stateStream.listen((value) {
-      print(value);
 
-    });
   }
 
 
@@ -45,7 +32,7 @@ class _OnBoardingFinalState extends State<OnBoardingFinal> {
     return ChangeNotifierProvider(
       create: (context) => OnboardingProvider(),
       child: Scaffold(
-        backgroundColor: colorBackground,
+        backgroundColor: colorBackgroundOnBoardingOne,
         body: Container(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -148,7 +135,7 @@ class _OnBoardingFinalState extends State<OnBoardingFinal> {
 
                               Navigator.pushReplacement(
                                 context,
-                                MaterialPageRoute(builder: (context) => HomeScreen()),
+                                MaterialPageRoute(builder: (context) => AuthNumScreen()),
                               );
                             },
                             style: OutlinedButton.styleFrom(

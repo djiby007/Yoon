@@ -12,3 +12,9 @@ const colorDivider = Color(0xff3EC3FF);
 const colorWhite = Color(0xffFFFFFF);
 //#15CF74
 const colorGreen = Color(0xff15CF74);
+//#ECECEC
+const colorResendCode = Color(0xffECECEC);
+//#00A0FF
+const colorBordureTextField = Color(0xff00A0FF);
+//#ECECECCC
+const colorBackgrougTextName = Color(0xffECECECCC);
