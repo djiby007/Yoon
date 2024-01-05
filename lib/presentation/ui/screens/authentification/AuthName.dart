@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_client_mobile/presentation/ui/screens/home/HomeScreen.dart';
 import '../../../widgets/constants.dart';
 
 
@@ -79,7 +80,12 @@ class _AuthNameState extends State<AuthName> {
               SizedBox(height: 50),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: colorBackground,),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomeScreen()),
+                  );
+                },
                 child: Text(
                   'Valider',
                   style: TextStyle(fontSize: 16, fontFamily: 'Outfit',color: colorWhite,height: 3),

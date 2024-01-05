@@ -61,6 +61,11 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
         MaterialPageRoute(builder: (context) => OnBoardingFinal()),
       );
     });
+
+    /*Future.delayed(Duration(seconds: 2), () {
+      Navigator.pushReplacementNamed(context, AppRoutes.authNumScreen);
+    });*/
+
   }
 
   @override

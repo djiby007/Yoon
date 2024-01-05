@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthOTP.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 
 import '../../../widgets/constants.dart';
@@ -90,9 +91,14 @@ class _AuthNumScreenState extends State<AuthNumScreen> {
               SizedBox(height: 50),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: colorBackground,),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => AuthOTP()),
+                  );
+                },
                 child: Text(
-                  'Valider',
+                  'Suivant',
                   style: TextStyle(fontSize: 16, fontFamily: 'Outfit',color: colorWhite,height: 3),
                 ),
               ),

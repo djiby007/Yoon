@@ -79,7 +79,7 @@ class _OnBoardingFinalState extends State<OnBoardingFinal> {
                     children: [
                       TextSpan(
                           text: "Nous \n respectons votre\n",
-                          style: TextStyle(color: colorWhite, fontSize: 50)),
+                          style: TextStyle(color: colorBackground, fontSize: 50)),
                       TextSpan(
                         text: "Sécurité",
                         style: TextStyle(
@@ -119,7 +119,7 @@ class _OnBoardingFinalState extends State<OnBoardingFinal> {
                                 "et formés pour garantir"
                                 " votre tranquilité.",
                             style: TextStyle(
-                                color: colorWhite,
+                                color: colorTextYoon,
                                 fontSize: 18,
                                 fontWeight: FontWeight.w400,
                                 fontFamily: 'Outfit'),

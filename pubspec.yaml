@@ -25,6 +25,10 @@ dependencies:
   intl_phone_number_input: ^0.7.0
   intl_phone_field: any
   pinput: any
+  permission_handler: ^8.0.0
+  flutter_local_notifications: any
+  geocoding: any
+  geolocator: any
 
 
 

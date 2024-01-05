@@ -30,8 +30,7 @@ class OnboardingProvider extends ChangeNotifier {
 
   Future<void> navigateToHomeScreen() async {
     if (_context != null) {
-      Navigator.of(_context!).pushReplacement(MaterialPageRoute(builder: (context) => AuthName()));
-      //Navigator.of(_context!).pushReplacement(MaterialPageRoute(builder: (context) => AuthOTP()));
+      Navigator.of(_context!).pushReplacement(MaterialPageRoute(builder: (context) => AuthNumScreen()));
 
     }
   }

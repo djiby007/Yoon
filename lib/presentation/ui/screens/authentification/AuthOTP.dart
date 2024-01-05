@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthName.dart';
 import 'package:flutter_client_mobile/presentation/widgets/constants.dart';
 import 'package:pinput/pinput.dart';
 
@@ -56,10 +57,14 @@ class _AuthOTPState extends State<AuthOTP> {
               ),
               SizedBox(height: 20),
 
-
               ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: colorBackground,),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => AuthName()),
+                  );
+                },
                 child: Text(
                     'Valider',
                   style: TextStyle(fontSize: 16, fontFamily: 'Outfit',color: colorWhite,height: 3),
@@ -86,7 +91,9 @@ class _AuthOTPState extends State<AuthOTP> {
                       backgroundColor: colorResendCode,
                       padding: EdgeInsets.only(left: 2),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+
+                    },
                     child: Text(
                       'Renvoyez le code ',
                       style: TextStyle(
