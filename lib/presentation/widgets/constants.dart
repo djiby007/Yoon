@@ -18,3 +18,5 @@ const colorResendCode = Color(0xffECECEC);
 const colorBordureTextField = Color(0xff00A0FF);
 //#ECECECCC
 const colorBackgrougTextName = Color(0xffECECECCC);
+//#E8EAE9;
+const colorBacgroundIgnore = Color(0xffE8EAE9);

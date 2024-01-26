@@ -31,11 +31,11 @@ class _AuthOTPState extends State<AuthOTP> {
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.only(left: 25, top: 115.0, right: 20),
-        child: Container(
+        child:  Container(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
+              const Text(
                 'Saisissez le code à 6 chiffres que vous avez reçu.',
                 style: TextStyle(fontSize: 28, fontFamily: 'Outfit'),
               ),
@@ -55,17 +55,17 @@ class _AuthOTPState extends State<AuthOTP> {
                 ),
                 onCompleted: (pin) => debugPrint(pin),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
               ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: colorBackground,),
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (context) => AuthName()),
+                    MaterialPageRoute(builder: (context) => const AuthName()),
                   );
                 },
-                child: Text(
+                child: const Text(
                     'Valider',
                   style: TextStyle(fontSize: 16, fontFamily: 'Outfit',color: colorWhite,height: 3),
                 ),

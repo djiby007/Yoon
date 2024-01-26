@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/ui/screens/home/HomeScreen.dart';
+import 'package:flutter_client_mobile/presentation/ui/screens/home/ActivationLocation.dart';
+import 'package:flutter_client_mobile/presentation/ui/screens/home/ActivationNotification.dart';
 import '../../../widgets/constants.dart';
 
 
@@ -45,7 +46,6 @@ class _AuthNameState extends State<AuthName> {
                   ],
                 ),
               ),
-
               SizedBox(height: 10),
               Text(
                 'Lorem ipsum dolor sit amet consectetur.',
@@ -83,7 +83,7 @@ class _AuthNameState extends State<AuthName> {
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (context) => HomeScreen()),
+                    MaterialPageRoute(builder: (context) => const ActivationLocationUI()),
                   );
                 },
                 child: Text(
