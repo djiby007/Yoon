@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../../widgets/constants.dart';
 
 class ActivationNotifUI extends StatefulWidget {
@@ -10,6 +11,36 @@ class ActivationNotifUI extends StatefulWidget {
 }
 
 class _ActivationNotifUIState extends State<ActivationNotifUI> {
+  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+  FlutterLocalNotificationsPlugin();
+
+
+
+  @override
+  void initState() {
+    super.initState();
+   // _initLocalNotifications();
+  }
+
+
+
+/*  Future<void> _initLocalNotifications() async {
+    const AndroidInitializationSettings androidInitializationSettings =
+    AndroidInitializationSettings('@mipmap/ic_launcher');
+
+    final IOSInitializationSettings iosInitializationSettings =
+    IOSInitializationSettings(); // Ensure this import is present
+    final InitializationSettings initializationSettings =
+    InitializationSettings(
+      android: androidInitializationSettings,
+      iOS: iosInitializationSettings,
+    );
+    flutterLocalNotificationsPlugin.initialize(
+      initializationSettings,
+    );
+  }*/
+
+
   @override
   Widget build(BuildContext context) {
     return  Scaffold(

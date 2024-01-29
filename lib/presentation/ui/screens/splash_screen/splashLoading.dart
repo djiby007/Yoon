@@ -3,9 +3,7 @@ import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoarding
 import '../../../provider/onBoardingProvider.dart';
 import '../../../widgets/constants.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../authentification/auth_number_phone.dart';
-import '../onBoarding/onBoadingShared.dart';
+
 
 class SplashLoading extends StatelessWidget {
   const SplashLoading({Key? key}) : super(key: key);
@@ -53,7 +51,7 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
 
     _animationController.forward();
 
-    Future.delayed(const Duration(seconds: 5), () {
+    Future.delayed(const Duration(seconds: 3), () {
       onboardingProvider.checkOnboardingStatus();
 
       Navigator.pushReplacement(
@@ -78,22 +76,108 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: colorBackground,
+        //color: colorBackground,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [colorWhite, colorBackgroundOnBoardingOne],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0.0, 1.0],
+          ),
+        ),
         child: Center(
           child: FadeTransition(
             opacity: _fadeAnimation,
-            child: Hero(
+            child:  Hero(
               tag: 'hero-tag-splash',
-              child: Container(
-                width: 100,
-                height: 100,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage('assets/yoon_logo.png'),
-                    fit: BoxFit.fill,
-                  ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 274.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                 // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Image.asset(
+                      alignment: Alignment.center,
+                      "assets/LogoYoon.png",
+                      height: 65,
+                      width: 259,
+                    ),
+                      const SizedBox(height: 5),
+                    Padding(
+                        padding: const EdgeInsets.only(left: 140.0, right:50),
+                        child: RichText(text: const TextSpan(
+                          style: TextStyle(
+                            color: colorBackground,
+                            fontSize: 24,
+                            //fontWeight: FontWeight.w100,
+                            fontFamily: 'Outfit',
+                          ),
+                          children: [
+                            TextSpan(
+                              text: "Déplacez-vous avec  ",
+                              style: TextStyle(
+                                fontSize: 24,
+                                color: colorBackground,
+                                letterSpacing: -1.0, // Ajustez cette valeur selon vos préférences
+                                fontWeight: FontWeight.w200,
+                                //fontWeight: FontWeight.w100,
+
+                              ),
+                            ),
+                            TextSpan(
+                              text: "confort ",
+                              style: TextStyle(
+                                fontSize: 24,
+                                color: colorBackground,
+                                fontWeight: FontWeight.w600,
+
+                              ),
+                            ),
+                            TextSpan(
+                              text: "et en toute ",
+                              style: TextStyle(
+                                fontSize: 24,
+                                color: colorBackground,
+                                letterSpacing: -1.5
+                                //fontWeight: FontWeight.w100,
+
+                              ),
+                            ),
+                            TextSpan(
+                              text: "sécurité",
+                              style: TextStyle(
+                                fontSize: 24,
+                                color: colorBackground,
+                                fontWeight: FontWeight.w600,
+
+                              ),
+                            ),
+                          ],
+                        ),),
+                      ),
+                const Padding(
+                  padding: EdgeInsets.only(left: 265.0, right:50),
+                  child: Text(
+                    "yoon.sn",
+                    //textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: colorBackground,
+                      fontSize: 18.0,
+                      fontFamily: 'Outfit',
+                    )),
                 ),
-              ),
+                    const SizedBox(height: 1),
+                    Expanded(
+                      child: Image.asset(
+                        'assets/cars_group.png',
+                        width: MediaQuery.of(context).size.width,
+                        height: double.infinity,
+                        fit: BoxFit.fitWidth,
+                      ),
+                    ),
+                  ],
+                ),
+              )
             ),
           ),
         ),

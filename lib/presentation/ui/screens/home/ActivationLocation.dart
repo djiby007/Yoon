@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../widgets/constants.dart';
+import 'ActivationNotification.dart';
 
 
 class ActivationLocationUI extends StatefulWidget {
@@ -98,10 +99,10 @@ class _ActivationLocationUIState extends State<ActivationLocationUI> {
               onPressed: () async {
                 await _requestLocationPermission();
                 _getCurrentLocation();
-              /*  Navigator.pushReplacement(
+                Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => const AuthName()),
-                );*/
+                  MaterialPageRoute(builder: (context) => const ActivationNotifUI()),
+                );
               },
               child: const Text(
                 'Autoriser la localisation',
