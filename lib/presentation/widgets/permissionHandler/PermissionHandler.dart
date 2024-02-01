@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 
+
 class PermissionHandler extends StatefulWidget {
   @override
   _PermissionHandlerState createState() => _PermissionHandlerState();
@@ -13,6 +14,7 @@ class _PermissionHandlerState extends State<PermissionHandler> {
   void initState() {
     super.initState();
     _requestNotificationPermission();
+    _scheduleNotification();
   }
 
   Future<void> _requestNotificationPermission() async {
@@ -21,6 +23,13 @@ class _PermissionHandlerState extends State<PermissionHandler> {
       await Permission.notification.request();
     }
   }
+  Future<void> _scheduleNotification() async {
+    // Mettez ici la logique pour planifier la notification selon vos besoins
+    // Par exemple, pour afficher une notification après un certain délai :
+    await Future.delayed(Duration(seconds: 5));
+   // await showNotification();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +37,12 @@ class _PermissionHandlerState extends State<PermissionHandler> {
   }
 }
 
-/*
-Future<void> showNotification() async {
+/*Future<void> showNotification() async {
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
   FlutterLocalNotificationsPlugin();
   var android = const AndroidNotificationDetails(
     'channel_id',
     'channel_name',
-    //'channel_description',
     importance: Importance.max,
     priority: Priority.high,
   );
