@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../../widgets/constants.dart';
+import '../../../widgets/permissionHandler/NotificationPermissionHandler.dart';
 
 class ActivationNotifUI extends StatefulWidget {
   const ActivationNotifUI({super.key});
@@ -16,29 +17,14 @@ class _ActivationNotifUIState extends State<ActivationNotifUI> {
 
 
 
+
   @override
   void initState() {
     super.initState();
-   // _initLocalNotifications();
   }
 
 
 
-/*  Future<void> _initLocalNotifications() async {
-    const AndroidInitializationSettings androidInitializationSettings =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
-
-    final IOSInitializationSettings iosInitializationSettings =
-    IOSInitializationSettings(); // Ensure this import is present
-    final InitializationSettings initializationSettings =
-    InitializationSettings(
-      android: androidInitializationSettings,
-      iOS: iosInitializationSettings,
-    );
-    flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
-    );
-  }*/
 
 
   @override
@@ -121,10 +107,22 @@ class _ActivationNotifUIState extends State<ActivationNotifUI> {
             const SizedBox(height: 10),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: colorBacgroundIgnore,),
-              onPressed: () {
+              onPressed: () async {
+                bool granted = await NotificationPermissionHandler
+                    .requestNotificationPermission();
+                if (granted) {
+
+                  print("permission"+ granted.toString());
+                  // La permission a été accordée
+                  // Vous pouvez ici déclencher la logique pour activer les notifications
+                  // Par exemple, initialisez le plugin de notifications et planifiez une notification
+                } else {
+                  // La permission a été refusée
+                  // Vous pouvez ici afficher un message à l'utilisateur ou gérer d'une autre manière
+                }
                 /*  Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => const AuthName()),
+                  MaterialPageRoute(builder: (context) => const HomeScreenYoon()),
                 );*/
               },
               child: const Text(
