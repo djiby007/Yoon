@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoardingfinal.dart';
+import 'package:flutter_svg/svg.dart';
 import '../../../provider/onBoardingProvider.dart';
-import '../../../widgets/constants.dart';
 import 'package:provider/provider.dart';
+
+import '../../../widgets/utils/constants.dart';
 
 
 class SplashLoading extends StatelessWidget {
@@ -39,7 +41,7 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
 
     _animationController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 3),
+      duration: const Duration(seconds: 5),
     );
 
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
@@ -51,7 +53,7 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
 
     _animationController.forward();
 
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 5), () {
       onboardingProvider.checkOnboardingStatus();
 
       Navigator.pushReplacement(
@@ -91,20 +93,15 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
             child:  Hero(
               tag: 'hero-tag-splash',
               child: Padding(
-                padding: const EdgeInsets.only(top: 274.0),
+                padding: const EdgeInsets.only(top: 250.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                  // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Image.asset(
-                      alignment: Alignment.center,
-                      "assets/LogoYoon.png",
-                      height: 65,
-                      width: 259,
-                    ),
-                      const SizedBox(height: 5),
+                    SvgPicture.asset('assets/svg/yoon.svg'),
+                    const SizedBox(height: 5),
                     Padding(
-                        padding: const EdgeInsets.only(left: 140.0, right:50),
+                        padding: const EdgeInsets.only(left: 140.0, right:20),
                         child: RichText(text: const TextSpan(
                           style: TextStyle(
                             color: colorBackground,
@@ -156,7 +153,7 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
                         ),),
                       ),
                 const Padding(
-                  padding: EdgeInsets.only(left: 265.0, right:50),
+                  padding: EdgeInsets.only(left: 265.0, right:20),
                   child: Text(
                     "yoon.sn",
                     //textAlign: TextAlign.center,

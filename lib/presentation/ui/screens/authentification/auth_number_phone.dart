@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthOTP.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 
-import '../../../widgets/constants.dart';
+import '../../../widgets/utils/constants.dart';
+
 
 
 class AuthNumScreen extends StatefulWidget {

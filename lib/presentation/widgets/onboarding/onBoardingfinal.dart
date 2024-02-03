@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../provider/onBoardingProvider.dart';
 import '../../ui/screens/authentification/auth_number_phone.dart';
-import '../constants.dart';
+import '../utils/constants.dart';
 
 
 
