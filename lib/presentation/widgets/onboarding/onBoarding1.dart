@@ -1,7 +1,7 @@
   import 'package:flutter/material.dart';
   import 'package:provider/provider.dart'; // Importez le package Provider
   import '../../provider/onBoardingProvider.dart';
-  import '../constants.dart';
+import '../utils/constants.dart';
 
   class OnBoardingPage1 extends StatelessWidget {
     const OnBoardingPage1({super.key});
@@ -12,12 +12,11 @@
         create: (context) => OnboardingProvider(),
         child: Scaffold(
           backgroundColor: colorBackgroundOnBoardingOne,
-          body: Container(
+          body: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Padding(
+              children: [                const Padding(
                   padding: EdgeInsets.only(left: 15, top: 60, right: 15),
                   child: Row(
                     children: [

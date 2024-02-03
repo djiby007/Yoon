@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import '../../../widgets/constants.dart';
+import '../../../widgets/utils/constants.dart';
 import 'ActivationNotification.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
 
 
 class ActivationLocationUI extends StatefulWidget {
@@ -33,25 +35,18 @@ class _ActivationLocationUIState extends State<ActivationLocationUI> {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.only(left: 25, top: 115.0, right: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Image.asset(
-              'assets/LogoYoon.png',
-              width: 100,
-              height: 100,
-            ),
-            SizedBox(
+            SvgPicture.asset('assets/svg/logoyoon.svg'),
+
+            const SizedBox(
               height: 20,
             ),
-            Image.asset(
-              'assets/icon_localisation.png',
-              width: 100,
-              height: 100,
-            ),
-            SizedBox(
+            SvgPicture.asset('assets/svg/location.svg'),
+            const SizedBox(
               height: 50,
             ),
         Padding(
