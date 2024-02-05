@@ -30,6 +30,8 @@ dependencies:
   geocoding: any
   geolocator: any
   flutter_launcher_icons: ^0.9.0
+  flutter_bloc: any
+  equatable: any
 
 
 

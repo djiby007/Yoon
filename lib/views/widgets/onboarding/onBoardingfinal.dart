@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../provider/onBoardingProvider.dart';
-import '../../ui/screens/authentification/auth_number_phone.dart';
-import '../utils/constants.dart';
+import '../../../bloc/onboarding/onBoardingProvider.dart';
+import '../../../utils/constants.dart';
+import '../../screens/authentification/auth_number_phone.dart';
 
 
 

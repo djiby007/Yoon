@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/ui/screens/splash_screen/splashLoading.dart';
+import 'package:flutter_client_mobile/views/screens/splash_screen/splashLoading.dart';
 
 void main() {
   runApp(MyApp());

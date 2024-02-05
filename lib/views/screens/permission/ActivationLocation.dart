@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import '../../../widgets/utils/constants.dart';
-import 'ActivationNotification.dart';
+import '../../../utils/constants.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import 'ActivationNotification.dart';
 
 
 

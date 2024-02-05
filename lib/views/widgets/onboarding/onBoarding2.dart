@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../provider/onBoardingProvider.dart';
-import '../utils/constants.dart';
+import '../../../bloc/onboarding/onBoardingProvider.dart';
+import '../../../utils/constants.dart';
 
 class OnBoardingPage2 extends StatelessWidget {
   const OnBoardingPage2({super.key});

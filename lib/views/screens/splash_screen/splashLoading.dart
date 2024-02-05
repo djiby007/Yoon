@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoardingfinal.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../provider/onBoardingProvider.dart';
+import '../../../../bloc/onboarding/onBoardingProvider.dart';
 import 'package:provider/provider.dart';
 
-import '../../../widgets/utils/constants.dart';
+import '../../../utils/constants.dart';
+import '../../widgets/onboarding/onBoardingfinal.dart';
+
 
 
 class SplashLoading extends StatelessWidget {

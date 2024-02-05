@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoarding1.dart';
-import 'package:flutter_client_mobile/presentation/widgets/onboarding/onBoardingfinal.dart';
 
-import '../../../widgets/onboarding/onBoarding2.dart';
+import '../../widgets/onboarding/onBoarding1.dart';
+import '../../widgets/onboarding/onBoarding2.dart';
+import '../../widgets/onboarding/onBoardingfinal.dart';
+
 
 class OnboardingScreen extends StatefulWidget {
   @override

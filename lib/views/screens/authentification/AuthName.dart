@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/ui/screens/home/ActivationLocation.dart';
 
-import '../../../widgets/utils/constants.dart';
+import '../../../utils/constants.dart';
+import '../permission/ActivationLocation.dart';
+
 
 
 class AuthName extends StatefulWidget {

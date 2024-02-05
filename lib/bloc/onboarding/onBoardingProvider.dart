@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthName.dart';
-import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthOTP.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../ui/screens/authentification/auth_number_phone.dart';
-import '../ui/screens/onBoarding/onBoadingShared.dart';
+
+import '../../views/screens/authentification/auth_number_phone.dart';
+import '../../views/screens/onBoarding/onBoadingShared.dart';
 
 class OnboardingProvider extends ChangeNotifier {
   BuildContext? _context;

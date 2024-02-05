@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/presentation/ui/screens/authentification/AuthName.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../../widgets/utils/constants.dart';
+import '../../../utils/constants.dart';
+import 'AuthName.dart';
+
 
 class AuthOTP extends StatefulWidget {
   const AuthOTP({super.key});
