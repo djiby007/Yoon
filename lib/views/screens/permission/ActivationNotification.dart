@@ -6,7 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../bloc/map/map_bloc.dart';
 import '../../../repository/location_repository.dart';
 import '../../../utils/constants.dart';
-import '../home/WelcomeScreen.dart';
+import '../home/HomeMapYoon.dart';
 
 
 class ActivationNotifUI extends StatefulWidget {

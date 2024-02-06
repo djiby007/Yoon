@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-import '../../../bloc/map/map_bloc.dart';
 
 class HomeScreenYoon extends StatefulWidget {
   const HomeScreenYoon({super.key});
@@ -14,13 +13,7 @@ class HomeScreenYoon extends StatefulWidget {
 
 class _HomeScreenYoonState extends State<HomeScreenYoon> {
 
-  void _getMyLocation() async {
-    Position position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
-    );
-    print('Latitude: ${position.latitude}, Longitude: ${position.longitude}');
-    // on peut passer cette position à ma page suivante ou effectuer d'autres actions nécessaires
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +21,6 @@ class _HomeScreenYoonState extends State<HomeScreenYoon> {
       body: GoogleMap(
         initialCameraPosition: CameraPosition(
           target: LatLng(14.729742, -17.463795), // Position initiale de la carte
-          // target: LatLng(14.729742, -17.463795), // Position initiale de la carte
           zoom: 20.0,
         ),
       ),
