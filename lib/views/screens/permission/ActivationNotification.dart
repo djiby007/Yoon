@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../bloc/map/map_bloc.dart';
+import '../../../repository/location_repository.dart';
 import '../../../utils/constants.dart';
+import '../home/WelcomeScreen.dart';
 
 
 class ActivationNotifUI extends StatefulWidget {
@@ -116,6 +120,18 @@ class _ActivationNotifUIState extends State<ActivationNotifUI> {
                 onPressed: () async {
                   await _requestPermission();
                   _showNotification();
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => BlocProvider<MapBloc>(
+                        create: (context) => MapBloc(locationRepository: LocationRepository()),
+                        child: HomeScreenYoon(),
+                      ),
+                    ),
+                  );
+
+
+
                 },
                 child: const Text(
                   'Activer les notifications',

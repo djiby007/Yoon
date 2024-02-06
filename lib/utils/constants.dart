@@ -1,5 +1,12 @@
 import 'dart:ui';
 
+
+///Clé api defini Android - IOS
+/// Clé API Google Maps -  clé API
+const String API_KEY = "AIzaSyCZ13CW6d7qMEUnhTvI4xurtshpAwgjWeY";
+
+
+
 /// Couleur de fond principale de l'application.
 ///
 /// Cette couleur est utilisée principalement pour le fond de l'écran principal.
