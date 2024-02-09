@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_client_mobile/views/widgets/onboarding/onBoarding1.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../bloc/onboarding/onBoardingProvider.dart';
 import 'package:provider/provider.dart';
 
+import '../../../provider/onboarding/onBoardingProvider.dart';
 import '../../../utils/constants.dart';
 import '../../widgets/onboarding/onBoardingfinal.dart';
 
@@ -13,11 +14,9 @@ class SplashLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
+    return ChangeNotifierProvider<OnboardingProvider>(
       create: (context) => OnboardingProvider(),
-      builder: (context, _) {
-        return _SplashLoadingContent();
-      },
+      child: _SplashLoadingContent(),
     );
   }
 }
@@ -59,7 +58,9 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => OnBoardingFinal()),
+       // MaterialPageRoute(builder: (context) => OnBoardingFinal()),
+        MaterialPageRoute(builder: (context) => OnBoardingPage1()),
+
       );
     });
 

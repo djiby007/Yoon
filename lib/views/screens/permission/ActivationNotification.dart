@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
-
-import '../../../bloc/map/map_bloc.dart';
+import 'package:provider/provider.dart';
+import '../../../provider/map/mapProvider.dart';
 import '../../../repository/location_repository.dart';
 import '../../../utils/constants.dart';
 import '../home/HomeMapYoon.dart';
@@ -123,15 +122,12 @@ class _ActivationNotifUIState extends State<ActivationNotifUI> {
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => BlocProvider<MapBloc>(
-                        create: (context) => MapBloc(locationRepository: LocationRepository()),
+                      builder: (context) => ChangeNotifierProvider<MapProvider>(
+                        create: (context) => MapProvider(locationRepository: LocationRepository()),
                         child: HomeScreenYoon(),
                       ),
                     ),
                   );
-
-
-
                 },
                 child: const Text(
                   'Activer les notifications',

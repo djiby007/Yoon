@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:provider/provider.dart';
+import '../../../provider/map/mapProvider.dart';
 
 class HomeScreenYoon extends StatefulWidget {
   const HomeScreenYoon({Key? key}) : super(key: key);
@@ -33,6 +35,11 @@ class _HomeScreenYoonState extends State<HomeScreenYoon> {
 
   @override
   Widget build(BuildContext context) {
+    final mapProvider = Provider.of<MapProvider>(context);
+    // Utilisez mapProvider pour accéder aux données et aux méthodes du provider
+
+
+
     return Scaffold(
       body: Stack(
         children: [
@@ -44,40 +51,21 @@ class _HomeScreenYoonState extends State<HomeScreenYoon> {
               ),
             ),
           ),
-            SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(8.0),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10.0),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black45,
-                            blurRadius: 6,
-                            offset: Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: TextField(
-                        decoration: InputDecoration(
-                          hintText: "Ou allez vous ?",
-                          border: InputBorder.none,
-                          suffixIcon: Icon(Icons.search),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    ElevatedButton(
-                      onPressed: () {
-                        // Action pour le bouton
-                      },
-                      child: Text('Un Bouton'),
-                    ),
-                  ],
-                ),
+
+
+       /*   Consumer<MapProvider>(
+            builder: (context, mapProvider, child) {
+              // Utilisez mapProvider pour accéder aux données et aux méthodes du provider
+              // Retournez un widget qui a besoin de s'actualiser en fonction des données de mapProvider
+              // Par exemple, si vous avez un marker qui doit se déplacer en fonction de la localisation :
+              return mapProvider.currentLocation != null
+                  ? Marker(
+                position: mapProvider.currentLocation.toLatLng(),
+                onTap: () => _onMarkerTapped(mapProvider.currentLocation.toLatLng()),
               )
+                  : Container(); // ou un widget de chargement
+            },
+          ),*/
 
         ],
       ),
