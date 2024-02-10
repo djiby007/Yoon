@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../provider/map/mapProvider.dart';
 import '../../../repository/location_repository.dart';
 import '../../../utils/constants.dart';
+import '../../widgets/home_screen_widget/home_screen_widget.dart';
 import '../home/HomeMapYoon.dart';
 
 
@@ -124,7 +125,7 @@ class _ActivationNotifUIState extends State<ActivationNotifUI> {
                     MaterialPageRoute(
                       builder: (context) => ChangeNotifierProvider<MapProvider>(
                         create: (context) => MapProvider(locationRepository: LocationRepository()),
-                        child: HomeScreenYoon(),
+                        child: HomeScreenWidget(),
                       ),
                     ),
                   );

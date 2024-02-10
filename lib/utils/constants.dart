@@ -65,4 +65,37 @@ const colorBackgrougTextName = Color(0xffECECECCC);
 ///
 /// Cette couleur peut être utilisée pour les sections de l'interface utilisateur qui nécessitent moins d'attention.
 /// Exemple d'utilisation : `Container(color: colorBacgroundIgnore)`
+///
+///
+
+/// Couleur du container utilisée pour l'ajout du paiement du Home screen
+const colorPayementAdd = Color(0xffFACD2C);
+
+
+
+//#1C2240
+///Couleur text ajouter moyen de paiement
+ const colorTextPayementAdd1 = Color(0xff1C2240);
+
+
+//#5C5C5C
+///Couleur text moyen de paiement
+const colorTextPayementAdd2 = Color(0xff5C5C5C);
+
+
+
+
 const colorBacgroundIgnore = Color(0xffE8EAE9);
+
+const colorHistorique = Color(0xff0F172A);
+
+//#15CF74
+const colorPoints = Color(0xff15CF74);
+
+const colorText = Color(0xff1C2240);
+
+//5E5E5E
+const colorSearch = Color(0xff5E5E5E);
+
+//1DAEEF
+const colorContainer = Color(0xff1DAEEF);
