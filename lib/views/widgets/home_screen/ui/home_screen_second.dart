@@ -4,32 +4,30 @@
 ///
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_client_mobile/views/widgets/home_screen_widget/add_paiement.dart';
-import 'package:flutter_client_mobile/views/widgets/home_screen_widget/points.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../utils/constants.dart';
-import 'NotifButton.dart';
-import 'history.dart';
-import 'menu_button.dart';
+import '../../../../utils/constants.dart';
+import '../NotifButton.dart';
+import '../add_paiement.dart';
+import '../history.dart';
+import '../menu_button.dart';
+import '../points.dart';
 
-class HomeScreenWidget extends StatefulWidget {
-  const HomeScreenWidget({super.key});
+class HomeScreenSecond extends StatefulWidget {
+  final ScrollController scrollController;
+
+  const HomeScreenSecond({super.key, required this.scrollController});
 
   @override
-  State<HomeScreenWidget> createState() => _HomeScreenWidgetState();
+  State<HomeScreenSecond> createState() => _HomeScreenSecondState();
 }
 
-class _HomeScreenWidgetState extends State<HomeScreenWidget> {
+class _HomeScreenSecondState extends State<HomeScreenSecond> {
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: Drawer(),
-      appBar: AppBar(
-        leading: MenuButton(),
-        actions: [
-          const NotifButton(),
-        ],
-      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.0),
@@ -139,7 +137,7 @@ class _HomeScreenWidgetState extends State<HomeScreenWidget> {
                           ),
                           Text(
                             'Le moyen le plus sure, le plus économique et le plus rapide \n'
-                            'pour vos déplacements dans Dakar.',
+                                'pour vos déplacements dans Dakar.',
                             style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 14,
