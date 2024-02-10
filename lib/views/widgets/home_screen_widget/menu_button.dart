@@ -3,14 +3,15 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/utils/constants.dart';
+import 'package:flutter_svg/svg.dart';
 
 class MenuButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      color: colorBackground,
-      icon: Icon(Icons.menu,color: colorWhite,),
-      onPressed: () => Scaffold.of(context).openDrawer(),
+    return InkWell(
+      onTap: () =>
+        Scaffold.of(context).openDrawer(),
+      child: SvgPicture.asset('assets/svg/menu.svg'),
     );
   }
 }
