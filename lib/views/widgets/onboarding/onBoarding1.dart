@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../provider/onboarding/onBoardingProvider.dart';
@@ -15,37 +16,38 @@ class OnBoardingPage1 extends StatelessWidget {
         backgroundColor: colorBackgroundOnBoardingOne,
         body: SingleChildScrollView(
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [                const Padding(
-              padding: EdgeInsets.only(left: 15, top: 60, right: 15),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Divider(
-                      color: colorDivider,
-                      thickness: 2.5,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(left: 15, top: 60, right: 15),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Divider(
+                        color: colorDivider,
+                        thickness: 2.5,
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Divider(
-                      color: Colors.grey,
-                      thickness: 2.0,
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Divider(
+                        color: Colors.grey,
+                        thickness: 2.0,
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Divider(
-                      color: Colors.grey,
-                      thickness: 2.0,
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Divider(
+                        color: Colors.grey,
+                        thickness: 2.0,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(35, 20, 120, 0),
+                padding: const EdgeInsets.fromLTRB(35, 10, 120, 0),
                 child: RichText(
                   text: const TextSpan(
                     style: TextStyle(
@@ -58,7 +60,8 @@ class OnBoardingPage1 extends StatelessWidget {
                     children: [
                       TextSpan(
                           text: "Roulez avec\n",
-                          style: TextStyle(color: colorBackground, fontSize: 50)),
+                          style:
+                              TextStyle(color: colorBackground, fontSize: 50)),
                       TextSpan(
                         text: "Yoon",
                         style: TextStyle(
@@ -71,34 +74,30 @@ class OnBoardingPage1 extends StatelessWidget {
                   ),
                 ),
               ),
+              SizedBox(
+                height: 20,
+              ),
               const Padding(
                 padding: EdgeInsets.fromLTRB(35, 10, 120, 0),
                 child: Text(
                   "Une application 100% "
-                      "sénégalaise, qui respecte nos coutumes "
-                      "et notre environnement",
+                  "sénégalaise, qui respecte nos coutumes "
+                  "et notre environnement",
                   style: TextStyle(
-                      color: colorTextYoon,
+                      color: colorBackground,
                       fontSize: 18,
                       fontWeight: FontWeight.w400,
                       fontFamily: 'Outfit'),
                 ),
               ),
-              Container(
-
-                child: Column(
-                  children: [
-                    Image.asset(
-                      'assets/car.png',
-                      width: MediaQuery.of(context).size.width,
-                      height: double.infinity,
-                      fit: BoxFit.fill,
-                    ),
-                  ],
-
+              Padding(
+                padding: const EdgeInsets.only(left: 40),
+                child: Container(
+                  height: 450,
+                  width: 500,
+                  child: Image.asset('assets/car.png'),
                 ),
-              ),
-
+              )
             ],
           ),
         ),
