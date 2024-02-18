@@ -30,6 +30,11 @@ dependencies:
   geocoding: any
   geolocator: any
   flutter_launcher_icons: ^0.9.0
+  #flutter_bloc: any
+  #equatable: any
+  google_maps_flutter: any
+  custom_info_window: any
+  sliding_up_panel: ^2.0.0+1
 
 
 
