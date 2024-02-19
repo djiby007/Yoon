@@ -99,3 +99,10 @@ const colorContainer = Color(0xff1DAEEF);
 //#A7A5A5
 const colorNameVersionDrawer = Color(0xffA7A5A5);
 
+//#00A0FF
+const colorAdresseDomicile = Color(0xff00A0FF);
+
+
+//#494949
+const colorFavorites = Color(0xff494949);
+

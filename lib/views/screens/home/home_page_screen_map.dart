@@ -6,6 +6,7 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 import '../../../utils/constantColor.dart';
 import '../../widgets/dialog_widget/custom_dialog.dart';
 import '../../widgets/drawer_menu/drawer_item.dart';
+import '../fav_place/fav_place_first.dart';
 import '../notification/notificationUI.dart';
 import 'maps/map_widget_screen.dart';
 
@@ -60,7 +61,10 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
             iconAssetPath: 'assets/svg/lieu_favoris.svg',
            // text: 'Mes lieux favoris',
             onTap: () {
-              // Handle navigation
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) =>  FavoritePlacesFirst()),
+              );
             },
           ),
           Divider(),
@@ -76,10 +80,7 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
             iconAssetPath: 'assets/svg/points.svg',
            // text: 'Mes Points / BONUS',
             onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) =>  CustomDialog()),
-              );
+
             },
           ),
           Divider(),
@@ -121,7 +122,7 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
                     height: 50.0, // Hauteur du SVG
                     width: 80.0, // Largeur du SVG
                     child: SvgPicture.asset(
-                      'assets/svg/yoon.svg',
+                      'assets/svg/yoon1.svg',
                       fit: BoxFit.contain,
                     ),
                   ),
