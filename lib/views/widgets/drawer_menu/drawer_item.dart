@@ -6,7 +6,7 @@ import '../../../utils/constants.dart';
 class DrawerItem extends StatelessWidget {
   final String iconAssetPath;
  // final String text;
-  final Function onTap;
+  final VoidCallback onTap;
 
   const DrawerItem({
     required this.iconAssetPath,
@@ -27,7 +27,7 @@ class DrawerItem extends StatelessWidget {
         fontFamily: 'Outfit',
         color: colorBackground,
       ),),
-      //onTap: onTap,
+      onTap: onTap,
     );
   }
 }

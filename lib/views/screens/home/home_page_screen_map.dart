@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 import '../../../utils/constants.dart';
 import '../../widgets/drawer_menu/drawer_item.dart';
+import '../notification/notificationUI.dart';
 import 'maps/map_widget_screen.dart';
 
 
@@ -82,7 +83,10 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
             iconAssetPath: 'assets/svg/notification.svg',
            // text: '',
             onTap: () {
-              print('tab');
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const NotificationPage()),
+              );
             },
           ),
           Divider(),
