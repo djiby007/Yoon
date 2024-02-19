@@ -3,7 +3,8 @@ import 'package:flutter_client_mobile/views/screens/home/scroll_controller/home_
 import 'package:flutter_client_mobile/views/screens/home/scroll_controller/home_screen_controller_second.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
-import '../../../utils/constants.dart';
+import '../../../utils/constantColor.dart';
+import '../../widgets/dialog_widget/custom_dialog.dart';
 import '../../widgets/drawer_menu/drawer_item.dart';
 import '../notification/notificationUI.dart';
 import 'maps/map_widget_screen.dart';
@@ -75,7 +76,10 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
             iconAssetPath: 'assets/svg/points.svg',
            // text: 'Mes Points / BONUS',
             onTap: () {
-              // Handle navigation
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) =>  CustomDialog()),
+              );
             },
           ),
           Divider(),
@@ -102,7 +106,7 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
             iconAssetPath: 'assets/svg/assitance.svg',
            // text: 'Assistance',
             onTap: () {
-              // Handle navigation
+
             },
           ),
 

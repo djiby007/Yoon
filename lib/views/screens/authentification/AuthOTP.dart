@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../../utils/constants.dart';
+import '../../../utils/constantColor.dart';
 import 'AuthName.dart';
 
 
