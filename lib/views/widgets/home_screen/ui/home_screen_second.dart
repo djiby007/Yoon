@@ -27,7 +27,6 @@ class _HomeScreenSecondState extends State<HomeScreenSecond> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Drawer(),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.0),
