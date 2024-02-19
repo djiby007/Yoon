@@ -5,8 +5,6 @@ import '../../../utils/constants.dart';
 import 'AuthOTP.dart';
 
 
-
-
 class AuthNumScreen extends StatefulWidget {
   @override
   _AuthNumScreenState createState() => _AuthNumScreenState();

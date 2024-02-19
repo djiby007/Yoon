@@ -11,6 +11,7 @@ import '../history.dart';
 import '../menu_button.dart';
 import '../points.dart';
 
+
 class HomeScreenFirst extends StatefulWidget {
   final ScrollController scrollController;
 
@@ -26,7 +27,6 @@ class _HomeScreenFirstState extends State<HomeScreenFirst> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Drawer(),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.0),

@@ -72,17 +72,13 @@ const colorBackgrougTextName = Color(0xffECECECCC);
 const colorPayementAdd = Color(0xffFACD2C);
 
 
-
 //#1C2240
 ///Couleur text ajouter moyen de paiement
  const colorTextPayementAdd1 = Color(0xff1C2240);
 
-
 //#5C5C5C
 ///Couleur text moyen de paiement
 const colorTextPayementAdd2 = Color(0xff5C5C5C);
-
-
 
 
 const colorBacgroundIgnore = Color(0xffE8EAE9);
@@ -99,3 +95,7 @@ const colorSearch = Color(0xff5E5E5E);
 
 //1DAEEF
 const colorContainer = Color(0xff1DAEEF);
+
+//#A7A5A5
+const colorNameVersionDrawer = Color(0xffA7A5A5);
+

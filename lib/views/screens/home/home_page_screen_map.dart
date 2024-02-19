@@ -1,34 +1,142 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/views/screens/home/scroll_controller/home_screen_controller_first.dart';
 import 'package:flutter_client_mobile/views/screens/home/scroll_controller/home_screen_controller_second.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
-
-import '../../widgets/home_screen/NotifButton.dart';
-import '../../widgets/home_screen/menu_button.dart';
+import '../../../utils/constants.dart';
+import '../../widgets/drawer_menu/drawer_item.dart';
 import 'maps/map_widget_screen.dart';
+
 
 class HomePageScreenMap extends StatefulWidget {
   @override
   _HomePageScreenMapState createState() => _HomePageScreenMapState();
 }
 
+
 class _HomePageScreenMapState extends State<HomePageScreenMap> {
   final panelController = PanelController();
-  final double tabBarHeight = 80;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    key: _scaffoldKey,
     appBar: AppBar(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      leading: MenuButton(),
-      actions: [
-        const NotifButton(),
-      ],
+      leading: Builder(
+        builder: (context) => IconButton(
+          icon: SvgPicture.asset('assets/svg/menu.svg'),
+          onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+        ),
+      ),
     ),
+    drawer: Drawer(
+      backgroundColor: Colors.white,
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: <Widget>[
+          DrawerHeader(
+            child: Row(
+              children: <Widget>[
+                IconButton(
+                  icon: SvgPicture.asset('assets/svg/fermer.svg', width: 60, height: 60),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+          ),
+          DrawerItem(
+           // text: 'Mon profil',
+            onTap: () {
+              // Handle navigation
+            }, iconAssetPath: 'assets/svg/profil.svg',
+          ),
+          Divider(),
+          DrawerItem(
+            iconAssetPath: 'assets/svg/lieu_favoris.svg',
+           // text: 'Mes lieux favoris',
+            onTap: () {
+              // Handle navigation
+            },
+          ),
+          Divider(),
+          DrawerItem(
+            iconAssetPath: 'assets/svg/historique_course.svg',
+           // text: 'Historique des courses',
+            onTap: () {
+              // Handle navigation
+            },
+          ),
+          Divider(),
+          DrawerItem(
+            iconAssetPath: 'assets/svg/points.svg',
+           // text: 'Mes Points / BONUS',
+            onTap: () {
+              // Handle navigation
+            },
+          ),
+          Divider(),
+          DrawerItem(
+            iconAssetPath: 'assets/svg/notification.svg',
+           // text: '',
+            onTap: () {
+              print('tab');
+            },
+          ),
+          Divider(),
+          DrawerItem(
+            iconAssetPath: 'assets/svg/settings.svg',
+            //text: 'Paramètres',
+            onTap: () {
+              // Handle navigation
+            },
+          ),
+          Divider(),
+          DrawerItem(
+            iconAssetPath: 'assets/svg/assitance.svg',
+           // text: 'Assistance',
+            onTap: () {
+              // Handle navigation
+            },
+          ),
+
+          ListTile(
+            title: Align(
+              alignment: Alignment.bottomLeft, // Aligne le contenu de la colonne en bas à gauche
+              child: Column(
+                mainAxisSize: MainAxisSize.min, // Utilisez min pour prendre le moins d'espace possible
+                crossAxisAlignment: CrossAxisAlignment.start, // Alignez le texte à gauche
+                children: <Widget>[
+                  SizedBox(
+                    height: 50.0, // Hauteur du SVG
+                    width: 80.0, // Largeur du SVG
+                    child: SvgPicture.asset(
+                      'assets/svg/yoon.svg',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  Text(
+                    'Yoon Client Version 1.0',
+                    style: TextStyle(color: colorNameVersionDrawer,fontFamily: 'Outfit',fontSize: 14),
+                  ),
+                  // Pas besoin de Padding ici à moins que vous ne vouliez plus d'espace autour du texte
+                ],
+              ),
+            ),
+            onTap: () {
+              // Gérer la navigation
+            },
+          ),
+
+        ],
+      ),
+    ),
+
     body: SlidingUpPanel(
       controller: panelController,
-      maxHeight: MediaQuery.of(context).size.height - tabBarHeight,
+      maxHeight: MediaQuery.of(context).size.height * 0.75,
       panelBuilder: (scrollController) => buildSlidingPanel(
         scrollController: scrollController,
         panelController: panelController,
@@ -54,33 +162,4 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
           ),
         ),
       );
-
-/*  Widget buildTabBar({
-    required VoidCallback onClicked,
-  }) =>
-      PreferredSize(
-        preferredSize: Size.fromHeight(tabBarHeight - 8),
-        child: GestureDetector(
-          onTap: onClicked,
-          child: AppBar(
-            title: buildDragIcon(), // Icon(Icons.drag_handle),
-            centerTitle: true,
-            bottom: TabBar(
-              tabs: [
-                Tab(child: Text('')),
-                Tab(child: Text('')),
-              ],
-            ),
-          ),
-        ),
-      );
-
-  Widget buildDragIcon() => Container(
-    decoration: BoxDecoration(
-      color: Colors.black.withOpacity(0.3),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    width: 40,
-    height: 8,
-  );*/
 }
