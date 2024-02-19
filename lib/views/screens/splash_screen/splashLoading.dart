@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../provider/onboarding/onBoardingProvider.dart';
-import '../../../utils/constants.dart';
+import '../../../utils/constantColor.dart';
 import '../../widgets/onboarding/onBoardingfinal.dart';
 
 

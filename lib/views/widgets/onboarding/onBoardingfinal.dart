@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../provider/onboarding/onBoardingProvider.dart';
-import '../../../utils/constants.dart';
+import '../../../utils/constantColor.dart';
 import '../../screens/authentification/auth_number_phone.dart';
 
 
