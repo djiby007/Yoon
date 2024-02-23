@@ -8,6 +8,8 @@ class AppIcons {
   ///logo yoon
   static SvgPicture get logoyooon => SvgPicture.asset('assets/svg/logoyoon.svg');
   static SvgPicture get logoyooon1 => SvgPicture.asset('assets/svg/yoon1.svg');
+  static SvgPicture get logoyoonprofil => SvgPicture.asset('assets/svg/yoon1.svg',width: 130, height: 32);
+
 
 
   static SvgPicture get search => SvgPicture.asset('assets/svg/search.svg', width: 24, height: 24);
@@ -15,6 +17,8 @@ class AppIcons {
 
   /// svg back menu
   static SvgPicture get back => SvgPicture.asset('assets/svg/back_svg.svg',);
+  static SvgPicture get backSizeProfil => SvgPicture.asset('assets/svg/back_svg.svg',width: 48, height: 48);
+
 
 
   ///svg picture notification
@@ -28,6 +32,24 @@ class AppIcons {
   static SvgPicture get building => SvgPicture.asset('assets/svg/building.svg');
   static SvgPicture get add_circle_white => SvgPicture.asset('assets/svg/add-circle-white.svg');
   static SvgPicture get tick_circle_fav => SvgPicture.asset('assets/svg/tick-circle-white.svg');
+
+
+  ///svg profil
+  static SvgPicture get car_profil => SvgPicture.asset('assets/svg/car_profil.svg');
+  static SvgPicture get cup_profil => SvgPicture.asset('assets/svg/cup.svg');
+  static SvgPicture get sun_profil => SvgPicture.asset('assets/svg/sun.svg');
+  static SvgPicture get cloud_drizzl_profil => SvgPicture.asset('assets/svg/cloud-drizzle.svg');
+
+
+
+
+  ///svg picture réseaux sociaux
+  static SvgPicture get facebook => SvgPicture.asset('assets/svg/facebook.svg');
+  static SvgPicture get x => SvgPicture.asset('assets/svg/twitter.svg');
+  static SvgPicture get instagram => SvgPicture.asset('assets/svg/instagram.svg');
+  static SvgPicture get snapchat => SvgPicture.asset('assets/svg/snapchat.svg');
+  static SvgPicture get tiktok => SvgPicture.asset('assets/svg/tiktok.svg');
+
 
 
 
