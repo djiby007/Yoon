@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../provider/onboarding/onBoardingProvider.dart';
-import '../../../utils/constants.dart'; // Importez le package Provider
+import '../../../utils/constantColor.dart'; // Importez le package Provider
 
 class OnBoardingPage1 extends StatelessWidget {
   const OnBoardingPage1({super.key});

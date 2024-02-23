@@ -4,8 +4,9 @@
 ///
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_client_mobile/views/widgets/point_widget/point_car_footer.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../utils/constants.dart';
+import '../../../../utils/constantColor.dart';
 import '../NotifButton.dart';
 import '../add_paiement.dart';
 import '../history.dart';
@@ -22,12 +23,9 @@ class HomeScreenSecond extends StatefulWidget {
 }
 
 class _HomeScreenSecondState extends State<HomeScreenSecond> {
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Drawer(),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.0),
@@ -78,14 +76,14 @@ class _HomeScreenSecondState extends State<HomeScreenSecond> {
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: colorBordureTextField),
+                      borderSide:
+                          const BorderSide(color: colorBordureTextField),
                     ),
                     labelText: 'Où allez vous ?',
                     suffixIcon: Icon(
                       Icons.search_sharp,
                     ),
                   ),
-
                 ),
               ),
               const SizedBox(height: 20),
@@ -99,57 +97,7 @@ class _HomeScreenSecondState extends State<HomeScreenSecond> {
                 ],
               ),
               const SizedBox(height: 20),
-              Container(
-                width: 364,
-                height: 200,
-                decoration: const BoxDecoration(
-                  color: colorContainer,
-                  borderRadius: BorderRadius.all(Radius.circular(20)),
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        const SizedBox(height: 10),
-                        Image.asset(
-                          'assets/car_yoon.png',
-                          width: 220,
-                          alignment: Alignment.topLeft,
-                        ),
-                        SvgPicture.asset(
-                          'assets/svg/arrow_swap.svg',
-                          alignment: Alignment.topRight,
-                        ),
-                      ],
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Column(
-                        children: [
-                          Text(
-                            'Déplacez-vous avec Yoon',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'Outfit'),
-                          ),
-                          Text(
-                            'Le moyen le plus sure, le plus économique et le plus rapide \n'
-                                'pour vos déplacements dans Dakar.',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'Outfit'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              CarFooterPage(),
               const SizedBox(height: 20),
               const PayementAdd()
             ],

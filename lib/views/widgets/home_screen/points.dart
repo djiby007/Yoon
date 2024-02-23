@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../utils/constants.dart';
+import '../../../utils/constantColor.dart';
 
 class PointsCard extends StatelessWidget {
   final int points;

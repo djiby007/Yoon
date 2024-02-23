@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../provider/onboarding/onBoardingProvider.dart';
-import '../../../utils/constants.dart';
+import '../../../utils/constantColor.dart';
 import '../../widgets/onboarding/onBoardingfinal.dart';
 
 
@@ -100,7 +100,7 @@ class _SplashLoadingState extends State<_SplashLoadingContent>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                  // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    SvgPicture.asset('assets/svg/yoon.svg'),
+                    SvgPicture.asset('assets/svg/yoon1.svg'),
                     const SizedBox(height: 5),
                     Padding(
                         padding: const EdgeInsets.only(left: 140.0, right:20),

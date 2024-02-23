@@ -72,30 +72,78 @@ const colorBackgrougTextName = Color(0xffECECECCC);
 const colorPayementAdd = Color(0xffFACD2C);
 
 
-
-//#1C2240
+///#1C2240
 ///Couleur text ajouter moyen de paiement
  const colorTextPayementAdd1 = Color(0xff1C2240);
 
-
-//#5C5C5C
+///#5C5C5C
 ///Couleur text moyen de paiement
 const colorTextPayementAdd2 = Color(0xff5C5C5C);
 
-
-
-
+///
 const colorBacgroundIgnore = Color(0xffE8EAE9);
 
+
+///couleur historiques
 const colorHistorique = Color(0xff0F172A);
 
-//#15CF74
+///#15CF74
 const colorPoints = Color(0xff15CF74);
 
 const colorText = Color(0xff1C2240);
 
-//5E5E5E
+///5E5E5E
 const colorSearch = Color(0xff5E5E5E);
 
-//1DAEEF
+///1DAEEF
 const colorContainer = Color(0xff1DAEEF);
+
+///#A7A5A5
+const colorNameVersionDrawer = Color(0xffA7A5A5);
+
+///#00A0FF
+const colorAdresseDomicile = Color(0xff00A0FF);
+
+///#494949; couleur background du card lieu favoris
+const colorFavorites = Color(0xff494949);
+
+///#CCECFF couleur info du distance parcourue
+const colorInfoDistance = Color(0xffCCECFF);
+
+///#000000
+const colorLightGray = Color(0xff000000);
+
+///#FACC15 couleur info travel
+const colorInfoTravel = Color(0xffFACC15);
+
+
+///#E8FFEB; couleur info sun co2 economisé
+const colorInfoSun = Color(0xffE8FFEB);
+
+
+///#5FF6A5; couleur card carbone
+const colorInfoCarbone = Color(0xff5FF6A5);
+
+
+///#2DA771; couleur container logo yoon sur mes points
+const colorLogoMesPoints = Color(0xff2DA771);
+
+
+///#00A0FF;
+const colorTextParranageSubtitle = Color(0xff00A0FF);
+
+///#ECF6FF;
+const colorOptionCode = Color(0xffECF6FF);
+
+
+///#616161;
+const colorLightgrayyy= Color(0xff616161);
+
+
+///#E8FFEB;
+const colorOptionConversion = Color(0xffE8FFEB);
+
+
+///#FFECEF;
+const colorOption3 = Color(0xffFFECEF);
+
