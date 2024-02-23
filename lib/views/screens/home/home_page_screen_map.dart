@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/views/screens/home/scroll_controller/home_screen_controller_first.dart';
 import 'package:flutter_client_mobile/views/screens/home/scroll_controller/home_screen_controller_second.dart';
+import 'package:flutter_client_mobile/views/screens/profil/profil_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 import '../../../utils/constantColor.dart';
@@ -53,7 +54,10 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
           DrawerItem(
            // text: 'Mon profil',
             onTap: () {
-              // Handle navigation
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) =>  Profil_UI()),
+              );
             }, iconAssetPath: 'assets/svg/profil.svg',
           ),
           Divider(),
@@ -104,7 +108,7 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
           ),
           Divider(),
           DrawerItem(
-            iconAssetPath: 'assets/svg/assitance.svg',
+            iconAssetPath: 'assets/svg/assistance.svg',
            // text: 'Assistance',
             onTap: () {
 
