@@ -35,17 +35,17 @@ class NotificationPage extends StatelessWidget {
             description: 'Lorem ipsum dolor sit amet consectetur. Conque sed urna faucibus luctus porttitor.',
           ),
           NotificationTile(
-            icon: SvgPicture.asset('assets/svg/discount_shape.svg'),
+            icon:AppIcons.discount_shape,
             title: 'Expiration du code Promo',
             description: 'Lorem ipsum dolor sit amet consectetur. Conque sed urna faucibus luctus porttitor.',
           ),
           NotificationTile(
-            icon: SvgPicture.asset('assets/svg/receipt.svg'),
+            icon: AppIcons.receipt,
             title: 'Conversion Points Yoon',
             description: 'Lorem ipsum dolor sit amet consectetur. Conque sed urna faucibus luctus porttitor.',
           ),
           NotificationTile(
-            icon: SvgPicture.asset('assets/svg/notification_bing.svg'),
+            icon: AppIcons.notification,
             title: 'Moyen de Paiement ajouté!',
             description: 'Lorem ipsum dolor sit amet consectetur. Conque sed urna faucibus luctus porttitor.',
           ),

@@ -7,6 +7,10 @@ import 'fav_place_second.dart';
 class FavoritePlacesFirst extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+
+    double _screenWidthBtn = MediaQuery.of(context).size.width * 0.80;
+    double _screenHeightBtn = MediaQuery.of(context).size.height * 0.06;
+
     return Scaffold(
       appBar: AppBar(
         leading: AppIcons.back,
@@ -73,7 +77,7 @@ class FavoritePlacesFirst extends StatelessWidget {
                 style: TextButton.styleFrom(
                   backgroundColor: colorTextPayementAdd1,
                   primary: Colors.white,
-                  minimumSize: Size(300, 50),
+                  minimumSize: Size(_screenWidthBtn, _screenHeightBtn),
                   padding: EdgeInsets.symmetric(horizontal: 16),
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(90)),

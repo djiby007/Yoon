@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../utils/constantColor.dart';
+import '../../point_widget/point_car_footer.dart';
 import '../NotifButton.dart';
 import '../history.dart';
 import '../menu_button.dart';
@@ -98,59 +99,8 @@ class _HomeScreenFirstState extends State<HomeScreenFirst> {
                 ],
               ),
               const SizedBox(height: 20),
-              Container(
-                width: 364,
-                height: 200,
-                decoration: const BoxDecoration(
-                  color: colorContainer,
-                  borderRadius: BorderRadius.all(Radius.circular(20)),
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        const SizedBox(height: 10),
-                        Image.asset(
-                          'assets/car_yoon.png',
-                          width: 220,
-                          alignment: Alignment.topLeft,
-                        ),
-                        SvgPicture.asset(
-                          'assets/svg/arrow_swap.svg',
-                          alignment: Alignment.topRight,
-                        ),
-                      ],
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Column(
-                        children: [
-                          Text(
-                            'Déplacez-vous avec Yoon',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'Outfit'),
-                          ),
-                          Text(
-                            'Le moyen le plus sure, le plus économique et le plus rapide \n'
-                            'pour vos déplacements dans Dakar.',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'Outfit'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              CarFooterPage(),
               const SizedBox(height: 20),
-             // const PayementAdd()
             ],
           ),
         ),

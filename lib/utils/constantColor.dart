@@ -125,3 +125,25 @@ const colorInfoSun = Color(0xffE8FFEB);
 const colorInfoCarbone = Color(0xff5FF6A5);
 
 
+///#2DA771; couleur container logo yoon sur mes points
+const colorLogoMesPoints = Color(0xff2DA771);
+
+
+///#00A0FF;
+const colorTextParranageSubtitle = Color(0xff00A0FF);
+
+///#ECF6FF;
+const colorOptionCode = Color(0xffECF6FF);
+
+
+///#616161;
+const colorLightgrayyy= Color(0xff616161);
+
+
+///#E8FFEB;
+const colorOptionConversion = Color(0xffE8FFEB);
+
+
+///#FFECEF;
+const colorOption3 = Color(0xffFFECEF);
+
