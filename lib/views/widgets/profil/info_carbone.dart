@@ -15,9 +15,13 @@ class InfoCarbone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+
     return Container(
-      height: 144,
-      width: 170,
+        height: screenHeight * 0.17,
+      width: screenWidth * 0.42,
       padding: EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: colorInfoCarbone, // Adjust the color to match your design

@@ -9,6 +9,8 @@ import '../../widgets/dialog_widget/custom_dialog.dart';
 import '../../widgets/drawer_menu/drawer_item.dart';
 import '../fav_place/fav_place_first.dart';
 import '../notification/notificationUI.dart';
+import '../points/point_page_first.dart';
+import '../points/point_page_second.dart';
 import 'maps/map_widget_screen.dart';
 
 
@@ -76,7 +78,11 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
             iconAssetPath: 'assets/svg/historique_course.svg',
            // text: 'Historique des courses',
             onTap: () {
-              // Handle navigation
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) =>  PointsPageSecond()),
+              );
+
             },
           ),
           Divider(),
@@ -84,7 +90,10 @@ class _HomePageScreenMapState extends State<HomePageScreenMap> {
             iconAssetPath: 'assets/svg/points.svg',
            // text: 'Mes Points / BONUS',
             onTap: () {
-
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) =>  PointsPageFirst()),
+              );
             },
           ),
           Divider(),
