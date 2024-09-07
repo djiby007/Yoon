@@ -2,81 +2,113 @@ name: flutter_client_mobile
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.2.2 <4.0.0'
-
+  sdk: ">=3.2.2 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  # New packages
+  flutter_dotenv: ^5.0.2
+  dartz: ^0.10.1
+  internet_connection_checker: any #^2.0.0
+  connectivity_plus: ^6.0.5
+  flutter_bloc: ^8.1.2
+  get_it: ^7.2.0
+  dio: ^5.6.0
+  sizer: ^2.0.15
+  animations: ^2.0.8
+  upgrader: ^10.2.0
+  flutter_google_places: ^0.3.0
+  flutter_animate: ^4.5.0
+  timeline_tile: ^2.0.0
+  another_flushbar: ^1.12.30
+  dotted_line: ^3.2.2
 
-#packages install flutter
+  #packages install flutter
   cupertino_icons: ^1.0.2
   hero_animation: ^1.1.4
   shared_preferences: ^2.1.0
-  provider: ^6.0.5
   flutter_svg: any
   intl_phone_number_input: ^0.7.0
   intl_phone_field: any
+
   pinput: any
-  permission_handler: ^8.0.0
-  flutter_local_notifications: ^9.0.3
-  geocoding: any
-  geolocator: any
-  flutter_launcher_icons: ^0.9.0
-  #flutter_bloc: any
-  #equatable: any
+  permission_handler: any
+  flutter_local_notifications: ^17.1.0
+  #geocoding: any
+  geolocator: ^13.0.1
+  flutter_launcher_icons: ^0.13.1
   google_maps_flutter: any
   custom_info_window: any
-  sliding_up_panel: ^2.0.0+1
-
-
-
-
-
+  #sliding_up_panel: ^2.0.0+1
+  #http: any
+  device_info_plus: any
+  shimmer: ^3.0.0
+  #fluttertoast : any
+  flutter_dash: any
+  floor: ^1.4.2
+  flutter_typeahead: any
+  flutter_polyline_points: any
+  flutter_rating_bar: any
+  #infobip_mobilemessaging: ^6.3.0
+  firebase_core: ^2.24.2
+  firebase_messaging: ^14.7.10
+  flutter_background_service: ^5.0.10
+  
+  
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-
+  floor_generator: ^1.4.2
+  build_runner: ^2.1.2
+  #analyzer: ^6.5.0
 
 flutter_icons:
   android: true
   ios: true
   image_path: "assets/yoon_logo.png"
 
-
-  flutter_lints: ^2.0.0
+  flutter_lints: ^4.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
 flutter:
-
+  generate: true
+  #intl_generator:
+  #enabled: true
+  #output_dir: lib/l10n # Dossier où les fichiers générés seront sauvegardés
+  #input_dir: lib/l10n # Dossier contenant vos fichiers .arb pour les traductions
 
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
   # assets:
   assets:
-    - assets/
-    - assets/svg/
+    - .env
+    - assets/icons/
+    - assets/images/
+    - assets/logo/
 
   fonts:
     - family: Outfit
       fonts:
-         - asset: assets/fonts/Outfit-Black.ttf
-         - asset: assets/fonts/Outfit-Regular.ttf
-           weight: 700
-           style: italic
+        - asset: assets/fonts/Outfit-Black.ttf
+        - asset: assets/fonts/Outfit-Regular.ttf
+          weight: 700
+          style: italic
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

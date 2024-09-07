@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "292476058339",
+    "project_id": "yoon-da8c9",
+    "storage_bucket": "yoon-da8c9.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:292476058339:android:df25f283137fc1ca0863d6",
+        "android_client_info": {
+          "package_name": "com.example.flutter_client_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1cYROvUq48-IHBg_97o78jPzjGnJly98"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:292476058339:android:515520c28e9c04480863d6",
+        "android_client_info": {
+          "package_name": "com.yoon_inc.flutter_driver_yoon"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1cYROvUq48-IHBg_97o78jPzjGnJly98"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

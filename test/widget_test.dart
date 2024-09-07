@@ -5,15 +5,23 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui';
 
-import 'package:flutter_client_mobile/main.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_client_mobile/app.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
 
 void main() {
+  final navigatorKey = GlobalKey<NavigatorState>();
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+       WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  await initializeDateFormatting('fr_FR');
+
+    await tester.pumpWidget(App(navigatorKey: navigatorKey));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

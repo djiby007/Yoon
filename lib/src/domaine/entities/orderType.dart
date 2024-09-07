@@ -1,0 +1,1 @@
+enum Ordertype { RIDE, DELIVERY }
