@@ -136,8 +136,9 @@ class _MapsWidgetState extends State<MapsWidget> {
       });
     }
 
-    mapController?.animateCamera(CameraUpdate.newLatLngBounds(
-        LatLngBounds(southwest: origin!, northeast: destination!), 100));
+    //if (origin != null && destination != null)
+      mapController?.animateCamera(CameraUpdate.newLatLngBounds(
+          LatLngBounds(southwest: origin!, northeast: destination!), 100));
   }
 
   Future<Uint8List> getBytesFromCanvas(String distance, String duration) async {
@@ -198,11 +199,11 @@ class _MapsWidgetState extends State<MapsWidget> {
               mapController = controller;
               if (origin != null) {
                 mapController
-                    ?.animateCamera(CameraUpdate.newLatLngZoom(origin!, 15));
+                    ?.animateCamera(CameraUpdate.newLatLngZoom(origin!, 13));
               }
             },
             initialCameraPosition:
-                CameraPosition(target: origin ?? LatLng(0, 0), zoom: 15),
+                CameraPosition(target: origin ?? LatLng(0, 0), zoom: 13),
             polylines: Set<Polyline>.of(polylines.values),
             markers: Set<Marker>.of(markers.values),
             myLocationEnabled: true,

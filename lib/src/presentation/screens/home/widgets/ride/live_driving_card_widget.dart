@@ -39,6 +39,8 @@ class _LiveDrivingCardWidgetState extends State<LiveDrivingCardWidget> {
   @override
   Widget build(BuildContext context) {
     var currentPosition = currentValue / max * roadWith;
+    //TODO si currentPosition > 0 => montrer le temps d'arrivé
+    //TODO si currentPosition = max => event to trackBloc pour noter le trip
     return Container(
         padding: EdgeInsets.symmetric(vertical: 11, horizontal: 6),
         decoration: ShapeDecoration(

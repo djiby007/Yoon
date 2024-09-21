@@ -2,9 +2,16 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/place/place.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/place/place_element.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/place/place_type.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/customer/add_favorite_places_usecase.dart';
+import 'package:flutter_client_mobile/src/injection_container.dart';
+import 'package:flutter_client_mobile/src/presentation/screens/favorite_places/dialog/add_place_dialog.dart';
+import 'package:flutter_client_mobile/src/presentation/screens/favorite_places/widgets/place_it_maps_widget.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_google_places/flutter_google_places.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class FavHeader extends StatelessWidget {
   FavHeader({super.key, this.home, this.work});
@@ -15,27 +22,7 @@ class FavHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(children: [
       GestureDetector(
-          onTap: /*  home != null ? null : */ () async {
-        var r=    await PlacesAutocomplete.show(
-                context: context,
-                overlayBorderRadius: BorderRadius.circular(20),
-                apiKey: dotenv.get('API_MAP_KEY'),
-                mode: Mode.overlay, // Mode.fullscreen
-                language: "fr",
-                logo: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SvgPicture.asset('assets/logo/logo.svg', width: 80)
-                        ])),
-                hint: 'Rechercher un lieu',
-                types: [],region: 'SN',
-                strictbounds: false,
-                components: []);
-                print(r?.description);
-                print(r?.types);
-          },
+          onTap: home != null ? null : () => addFav(context, PlaceType.HOME),
           child: Container(
               padding: EdgeInsets.symmetric(vertical: 23, horizontal: 18),
               clipBehavior: Clip.antiAlias,
@@ -73,7 +60,7 @@ class FavHeader extends StatelessWidget {
                   ]))),
       const SizedBox(height: 10),
       GestureDetector(
-          onTap: work != null ? null : () {},
+          onTap: work != null ? null : () => addFav(context, PlaceType.WORK),
           child: Container(
               padding: EdgeInsets.symmetric(vertical: 23, horizontal: 18),
               clipBehavior: Clip.antiAlias,
@@ -110,5 +97,52 @@ class FavHeader extends StatelessWidget {
                         color: Colors.white)
                   ])))
     ]);
+  }
+
+  addFav(BuildContext context, PlaceType type) async {
+    var searchResult = await PlacesAutocomplete.show(
+        context: context,
+        overlayBorderRadius: BorderRadius.circular(20),
+        apiKey: dotenv.get('API_MAP_KEY'),
+        mode: Mode.overlay, // Mode.fullscreen
+        language: "fr",
+        logo: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              SvgPicture.asset('assets/logo/logo.svg', width: 80)
+            ])),
+        hint: 'Rechercher un lieu',
+        types: [],
+        region: 'SN',
+        strictbounds: false,
+        components: []);
+
+    if (searchResult != null) {
+      var resultPosition = await Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+                  PlaceItMapsWidget(placeId: searchResult.placeId!),
+              fullscreenDialog: true,
+              barrierDismissible: true));
+      if (resultPosition is LatLng) {
+        await sl<AddFavoritePlacesUsecase>().call(
+            name: '${searchResult.description}',
+            location: resultPosition,
+            address: '${searchResult.description}',
+            placeType: type);
+        var placeElement = PlaceElement(
+            latitude: resultPosition.latitude,
+            longitude: resultPosition.longitude,
+            type: type.name);
+        type == PlaceType.HOME
+            ? home = Place(
+                label: '${searchResult.description}', places: [placeElement])
+            : work = Place(
+                label: '${searchResult.description}', places: [placeElement]);
+
+        showDialog(context: context, builder: (context) => AddPlaceDialog());
+      }
+    }
   }
 }

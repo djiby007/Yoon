@@ -4,7 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:flutter_client_mobile/src/presentation/utils/local_notification_service.dart';
+import 'package:flutter_client_mobile/src/utils/local_notification_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 @pragma('vm:entry-point')

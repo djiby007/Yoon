@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:another_flushbar/flushbar.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/src/core/netwok/network_info.dart';
@@ -251,3 +253,26 @@ Future showModalTransparent(
   }
 }
  */
+
+//! get device info
+Future<Map<String, String>> getDeviceInfo(
+    DeviceInfoPlugin deviceInfoPlugin) async {
+  String deviceModel;
+  String deviceBrand;
+
+  if (Platform.isAndroid) {
+    AndroidDeviceInfo androidInfo = await deviceInfoPlugin.androidInfo;
+    deviceModel = androidInfo.model;
+    deviceBrand = androidInfo.brand;
+  } else if (Platform.isIOS) {
+    IosDeviceInfo iosInfo = await deviceInfoPlugin.iosInfo;
+    deviceModel = iosInfo.utsname.machine;
+    deviceBrand = "Apple";
+  } else {
+    // Autres plateformes ou valeurs par défaut
+    deviceModel = "Unknown";
+    deviceBrand = "Unknown";
+  }
+
+  return {"Device-Model": deviceModel, "Device-Brand": deviceBrand};
+}

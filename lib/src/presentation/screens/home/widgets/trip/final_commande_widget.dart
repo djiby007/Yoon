@@ -7,7 +7,7 @@ import 'package:flutter_client_mobile/src/presentation/blocs/ride_bloc/ride_bloc
 import 'package:flutter_client_mobile/src/presentation/components/avatar_component.dart';
 import 'package:flutter_client_mobile/src/presentation/components/custom_authorization_dialog_component.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/ride/ride_details_widget.dart';
-import 'package:flutter_client_mobile/src/presentation/utils/utils_function.dart';
+import 'package:flutter_client_mobile/src/utils/utils_function.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sizer/sizer.dart';
 import 'package:timeline_tile/timeline_tile.dart';
@@ -95,7 +95,7 @@ class _FinalCommandeWidgetState extends State<FinalCommandeWidget> {
                                       ]),
                                   SizedBox(height: 8),
                                   Text(
-                                      '${realState.ordertype == Ordertype.RIDE ? 'Véhicule' : 'moto'} électrique (AA-000-DK)',
+                                      '${realState.ordertype == Ordertype.RIDE ? 'Véhicule' : 'Scooter'} électrique (${realState.trip.driverMatriculate})',
                                       style: TextStyle(
                                           color: Colors.black,
                                           fontSize: 16,
@@ -148,7 +148,7 @@ class _FinalCommandeWidgetState extends State<FinalCommandeWidget> {
                                                         const BoxConstraints(
                                                             minHeight: 40),
                                                     child: Text(
-                                                        'Parcelles Assainies U19',
+                                                        '${realState.trip.pickupAddress}',
                                                         style: TextStyle(
                                                             color: Colors.black,
                                                             fontSize: 14,
@@ -207,7 +207,8 @@ class _FinalCommandeWidgetState extends State<FinalCommandeWidget> {
                                                     constraints:
                                                         const BoxConstraints(
                                                             minHeight: 40),
-                                                    child: Text('Sea Plaza',
+                                                    child: Text(
+                                                        '${realState.trip.dropOffAddress}',
                                                         style: TextStyle(
                                                             color: Colors.black,
                                                             fontSize: 14,
@@ -217,16 +218,22 @@ class _FinalCommandeWidgetState extends State<FinalCommandeWidget> {
                                                                 FontWeight.w600,
                                                             height: 0))))
                                           ])),
-                                  SizedBox(height: 16),
-                                  Text('Plus d’options',
-                                      style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 14,
-                                          fontFamily: 'Outfit',
-                                          fontWeight: FontWeight.w600,
-                                          height: 0.07)),
-                                  SizedBox(height: 16),
                                   //! Options
+                                  if (realState.ordertype == Ordertype.RIDE)
+                                    SizedBox(height: 16),
+                                  if (realState.ordertype == Ordertype.RIDE)
+                                    Text('Plus d’options',
+                                        style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 14,
+                                            fontFamily: 'Outfit',
+                                            fontWeight: FontWeight.w600,
+                                            height: 0.07)),
+                                  //TODO Option ici
+                                  //  if (realState.ordertype == Ordertype.RIDE)
+                                  SizedBox(height: 16),
+                                  if (realState.ordertype == Ordertype.RIDE)
+                                    SizedBox(height: 16),
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 8, horizontal: 8),
@@ -257,7 +264,7 @@ class _FinalCommandeWidgetState extends State<FinalCommandeWidget> {
                                                             .spaceBetween,
                                                     children: [
                                                       SvgPicture.asset(
-                                                          'assets/icons/card.svg',
+                                                          'assets/icons/coin.svg',
                                                           color: Colors.black),
                                                       const SizedBox(width: 11),
                                                       Text('Carte',
@@ -277,7 +284,8 @@ class _FinalCommandeWidgetState extends State<FinalCommandeWidget> {
                                                     ])),
                                             Text.rich(TextSpan(children: [
                                               TextSpan(
-                                                  text: '3500',
+                                                  text:
+                                                      ('${num.parse('${realState.trip.price ?? '0'}')}'),
                                                   style: TextStyle(
                                                       color: Color(0xFF294B7D),
                                                       fontSize: 18,
@@ -361,23 +369,32 @@ class _FinalCommandeWidgetState extends State<FinalCommandeWidget> {
                                                       context: context,
                                                       builder: (context) =>
                                                           CustomAuthorizationDialogComponent(
-                                                            image:
-                                                                'assets/icons/close-square.svg',
-                                                            title:
-                                                                'Êtes-vous sûr\nd’annuler la course ?',
-                                                            subTitle:
-                                                                'L\'annulation de votre course vous sera facturée : 750 FCFA',
-                                                            btnTitle:
-                                                                'Attendre le chauffeur',
-                                                            cancelBtnTitle:
-                                                                'Annuler la course',
-                                                            borderColor: Color(
-                                                                0xFFDE0000),
-                                                            onTap: () =>
+                                                              image:
+                                                                  'assets/icons/close-square.svg',
+                                                              title:
+                                                                  'Êtes-vous sûr\nd’annuler la course ?',
+                                                              subTitle:
+                                                                  'L\'annulation de votre course vous sera facturée : 750 FCFA',
+                                                              btnTitle:
+                                                                  'Attendre le chauffeur',
+                                                              cancelBtnTitle:
+                                                                  'Annuler la course',
+                                                              borderColor: Color(
+                                                                  0xFFDE0000),
+                                                              onTap: () =>
+                                                                  Navigator.pop(
+                                                                      context),
+                                                              cancelOnTap: () {
+                                                                //sl<Cancel>
+                                                                print('c');
+                                                                context
+                                                                    .read<
+                                                                        RideBloc>()
+                                                                    .add(
+                                                                        RideInitEvent());
                                                                 Navigator.pop(
-                                                                    context),
-                                                            cancelOnTap: () {},
-                                                          ));
+                                                                    context);
+                                                              }));
                                                 },
                                                 icon: SvgPicture.asset(
                                                     'assets/icons/cross.svg'),

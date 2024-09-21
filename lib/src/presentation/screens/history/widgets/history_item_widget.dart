@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/ride.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/history/ui/history_details_ui.dart';
-import 'package:flutter_client_mobile/src/presentation/utils/utils_function.dart';
+import 'package:flutter_client_mobile/src/utils/utils_function.dart';
 
 class HistoryItemWidget extends StatelessWidget {
   HistoryItemWidget({super.key, required this.ride});

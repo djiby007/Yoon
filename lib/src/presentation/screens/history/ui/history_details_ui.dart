@@ -5,7 +5,7 @@ import 'package:flutter_client_mobile/src/domaine/entities/ride.dart';
 import 'package:flutter_client_mobile/src/presentation/components/back_btn_component.dart';
 import 'package:flutter_client_mobile/src/presentation/components/icon_notification_component.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/app_bar_widget.dart';
-import 'package:flutter_client_mobile/src/presentation/utils/utils_function.dart';
+import 'package:flutter_client_mobile/src/utils/utils_function.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class HistoryDetailsUI extends StatelessWidget {

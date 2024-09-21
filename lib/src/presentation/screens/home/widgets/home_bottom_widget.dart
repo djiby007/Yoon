@@ -1,8 +1,8 @@
 // ignore_for_file: must_be_immutable
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/search/destination_widget.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/search/search_widget.dart';
+import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/search/home_widget.dart';
 
 class HomeBottomWidget extends StatefulWidget {
   HomeBottomWidget({super.key});
@@ -16,13 +16,13 @@ class _HomeBottomWidgetState extends State<HomeBottomWidget> {
   @override
   Widget build(BuildContext context) {
     return  onSearchTapped
-            ? DestinationWidget(
+            ? SearchWidget(
                 callback: () {
                   setState(() {
                     onSearchTapped = false;
                   });
                 })
-            : SearchWidget(
+            : HomeWidget(
                 callback: () {
                   setState(() {
                     onSearchTapped = true;

@@ -36,6 +36,11 @@ class _FindDestinationWidgetState extends State<FindDestinationWidget> {
   }
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
         minChildSize: 0.3,
@@ -111,7 +116,7 @@ class _FindDestinationWidgetState extends State<FindDestinationWidget> {
                                             child: SvgPicture.asset(
                                                 'assets/logo/Calque_1.svg')),
                                         Text(
-                                            '${ordertypeSelected == Ordertype.RIDE ? 'Véhicule' : 'Moto'} Yoon',
+                                            '${ordertypeSelected == Ordertype.RIDE ? 'Véhicule' : 'Scooter'} Yoon',
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .colorScheme
@@ -122,44 +127,41 @@ class _FindDestinationWidgetState extends State<FindDestinationWidget> {
                                                 height: 0.07,
                                                 letterSpacing: -0.30)),
                                         //if (distnace != null)
-                                          FutureBuilder(
-                                              future: getPrice(distnace),
-                                              builder: (context, snapshot) {
-                                                if (snapshot.connectionState ==
-                                                    ConnectionState.done) {
-                                                  return Text.rich(
-                                                      TextSpan(children: [
-                                                    TextSpan(
-                                                        text: '$price\t',
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xFF00A0FF),
-                                                            fontSize: 24,
-                                                            fontFamily:
-                                                                'Outfit',
-                                                            fontWeight:
-                                                                FontWeight.w800,
-                                                            height: 0.05,
-                                                            letterSpacing:
-                                                                -0.36)),
-                                                    TextSpan(
-                                                        text: 'FCFA',
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xFF00A0FF),
-                                                            fontSize: 14,
-                                                            fontFamily:
-                                                                'Outfit',
-                                                            fontWeight:
-                                                                FontWeight.w800,
-                                                            height: 0.13,
-                                                            letterSpacing:
-                                                                -0.21))
-                                                  ]));
-                                                }
-                                                return SkeletonComponent(
-                                                    width: 50, height: 16);
-                                              })
+                                        FutureBuilder(
+                                            future: getPrice(distnace),
+                                            builder: (context, snapshot) {
+                                              if (snapshot.connectionState ==
+                                                  ConnectionState.done) {
+                                                return Text.rich(
+                                                    TextSpan(children: [
+                                                  TextSpan(
+                                                      text: '$price\t',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Color(0xFF00A0FF),
+                                                          fontSize: 24,
+                                                          fontFamily: 'Outfit',
+                                                          fontWeight:
+                                                              FontWeight.w800,
+                                                          height: 0.05,
+                                                          letterSpacing:
+                                                              -0.36)),
+                                                  TextSpan(
+                                                      text: 'FCFA',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Color(0xFF00A0FF),
+                                                          fontSize: 14,
+                                                          fontFamily: 'Outfit',
+                                                          fontWeight:
+                                                              FontWeight.w800,
+                                                          height: 0.13,
+                                                          letterSpacing: -0.21))
+                                                ]));
+                                              }
+                                              return SkeletonComponent(
+                                                  width: 50, height: 16);
+                                            })
                                       ]),
                                   SizedBox(height: 12.74),
                                   Divider(),
@@ -186,7 +188,7 @@ class _FindDestinationWidgetState extends State<FindDestinationWidget> {
                                                     : Colors.transparent,
                                                 borderRadius:
                                                     BorderRadius.circular(8)),
-                                            child: Text('Ride',
+                                            child: Text('Course',
                                                 style: TextStyle(
                                                     color: Color(0xFF1C2240),
                                                     fontSize: 14,
@@ -215,7 +217,7 @@ class _FindDestinationWidgetState extends State<FindDestinationWidget> {
                                                     : Colors.transparent,
                                                 borderRadius:
                                                     BorderRadius.circular(8)),
-                                            child: Text('Delivery',
+                                            child: Text('Livraison',
                                                 style: TextStyle(
                                                     color: Color(0xFF1C2240),
                                                     fontSize: 14,
@@ -271,34 +273,35 @@ class _FindDestinationWidgetState extends State<FindDestinationWidget> {
                                                       fontWeight:
                                                           FontWeight.w500,
                                                       height: 0))
-                                            ])),
+                                            ]))
                                       ]),
                                   SizedBox(height: 15),
                                   if (price != null)
                                     GestureDetector(
-                                      onTap: () => context.read<RideBloc>().add(
-                                          SetCommandeEvent(
-                                              price: price!,
-                                              ordertype: ordertypeSelected)),
-                                      child: Container(
-                                          height: 50,
-                                          alignment: Alignment.center,
-                                          decoration: ShapeDecoration(
-                                              color: Color(0xFF1C2240),
-                                              shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          90))),
-                                          child: Text('Continuer',
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 18,
-                                                  fontFamily: 'Outfit',
-                                                  fontWeight: FontWeight.w400,
-                                                  height: 0,
-                                                  letterSpacing: -0.27))),
-                                    )
+                                        onTap: () => context
+                                            .read<RideBloc>()
+                                            .add(SetCommandeEvent(
+                                                price: price!,
+                                                ordertype: ordertypeSelected,
+                                                distance: distnace)),
+                                        child: Container(
+                                            height: 50,
+                                            alignment: Alignment.center,
+                                            decoration: ShapeDecoration(
+                                                color: Color(0xFF1C2240),
+                                                shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            90))),
+                                            child: Text('Continuer',
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 18,
+                                                    fontFamily: 'Outfit',
+                                                    fontWeight: FontWeight.w400,
+                                                    height: 0,
+                                                    letterSpacing: -0.27))))
                                 ]))
                           ])));
             }));
@@ -358,7 +361,7 @@ class _FindDestinationWidgetState extends State<FindDestinationWidget> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-            Text('Moto Electrique',
+            Text('Scooter Electrique',
                 style: TextStyle(
                     color: Colors.black,
                     fontSize: 16,

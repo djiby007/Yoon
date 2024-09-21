@@ -1,14 +1,21 @@
 // ignore_for_file: must_be_immutable
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/orderType.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/ride_option.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/trip/trip.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/ride/get_ride_history_usecase%20copy.dart';
+import 'package:flutter_client_mobile/src/injection_container.dart';
 import 'package:flutter_client_mobile/src/presentation/blocs/ride_bloc/ride_bloc.dart';
 import 'package:flutter_client_mobile/src/presentation/components/back_btn_component.dart';
+import 'package:flutter_client_mobile/src/presentation/components/skeleton_component.dart';
 import 'package:flutter_client_mobile/src/presentation/dialog/payment_order_dialog.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/payment/payment_methode_widget.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/select_contact_widget.dart';
-import 'package:flutter_client_mobile/src/presentation/utils/utils_function.dart';
+import 'package:flutter_client_mobile/src/utils/utils_function.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sizer/sizer.dart';
 
@@ -21,12 +28,20 @@ class AddCommandeWidget extends StatefulWidget {
 
 class _AddCommandeWidgetState extends State<AddCommandeWidget> {
   bool paymentMethod = false;
-  List<Option> options = [
-    Option(icon: 'assets/icons/drop.svg', value: true, name: 'Eau Gratuit'),
-    Option(icon: 'assets/icons/wifi.svg', value: false, name: 'Wifi'),
-    Option(icon: 'assets/icons/music.svg', value: true, name: 'Radio'),
-    Option(icon: 'assets/icons/wind.svg', value: true, name: 'Climatisation')
-  ];
+  List<RideOption>? options;
+  List<RideOption> optionsSelected = [];
+
+  getOptions() async {
+    options = await sl<GetRideOptionsUsecase>().call();
+    WidgetsBinding.instance
+        .addPostFrameCallback((timeStamp) => setState(() {}));
+  }
+
+  @override
+  void initState() {
+    getOptions();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +112,7 @@ class _AddCommandeWidgetState extends State<AddCommandeWidget> {
                                         child: SvgPicture.asset(
                                             'assets/logo/Calque_1.svg')),
                                     Text(
-                                        '${realState.ordertype == Ordertype.RIDE ? 'Véhicule' : 'Moto'} Yoon',
+                                        '${realState.ordertype == Ordertype.RIDE ? 'Véhicule' : 'Scooter'} Yoon',
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -218,9 +233,23 @@ class _AddCommandeWidgetState extends State<AddCommandeWidget> {
                               if (paymentMethod) payment_methode_widget(),
                               SizedBox(height: 15),
                               GestureDetector(
-                                  onTap: () => context
-                                      .read<RideBloc>()
-                                      .add(AddCommandeEvent()),
+                                  onTap: () => context.read<RideBloc>().add(AddCommandeEvent(
+                                      options: optionsSelected,
+                                      trip: Trip(
+                                          pickupLatitude:
+                                              realState.origin.latitude,
+                                          pickupLongitude:
+                                              realState.origin.longitude,
+                                          dropOffLatitude:
+                                              realState.destination.latitude,
+                                          dropOffLongitude:
+                                              realState.destination.longitude,
+                                          distance:
+                                              realState.distance.toDouble(),
+                                          price: double.parse(realState.price),
+                                          type: realState.ordertype.name,
+                                          packageDescription:
+                                              'Standard package'))),
                                   child: Container(
                                       height: 50,
                                       alignment: Alignment.center,
@@ -229,15 +258,7 @@ class _AddCommandeWidgetState extends State<AddCommandeWidget> {
                                           shape: RoundedRectangleBorder(
                                               borderRadius:
                                                   BorderRadius.circular(90))),
-                                      child: Text('Continuer Yoon',
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 18,
-                                              fontFamily: 'Outfit',
-                                              fontWeight: FontWeight.w400,
-                                              height: 0,
-                                              letterSpacing: -0.27))))
+                                      child: Text('Continuer Yoon', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 18, fontFamily: 'Outfit', fontWeight: FontWeight.w400, height: 0, letterSpacing: -0.27))))
                             ]));
                       })
                     ]))));
@@ -312,7 +333,7 @@ class _AddCommandeWidgetState extends State<AddCommandeWidget> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-            Text('Moto Electrique',
+            Text('Scooter Electrique',
                 style: TextStyle(
                     color: Colors.black,
                     fontSize: 16,
@@ -331,41 +352,60 @@ class _AddCommandeWidgetState extends State<AddCommandeWidget> {
   }
 
   Widget options_widget() {
+    if (options != null) {
+      return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: List.generate(
+              options!.length,
+              (index) => InkWell(
+                  onTap: () {
+                    setState(() {
+                      if (!optionsSelected.contains(options![index]))
+                        optionsSelected.add(options![index]);
+                      else
+                        optionsSelected.removeWhere(
+                            (element) => options![index] == element);
+                    });
+                  },
+                  child: Column(children: [
+                    Container(
+                        padding: EdgeInsets.all(12),
+                        decoration: ShapeDecoration(
+                            color: optionsSelected.contains(options![index])
+                                ? Theme.of(context).primaryColor
+                                : Color(
+                                    0xFFE8EAE9), // Theme.of(context).primaryColor,
+                            shape: CircleBorder()),
+                        child: SvgPicture.memory(
+                            base64Decode('${options![index].picture}'),
+                            width: 24,
+                            height: 24,
+                            color: optionsSelected.contains(options![index])
+                                ? Colors.white
+                                : Colors.black.withOpacity(0.25))),
+                    SizedBox(height: 9),
+                    Text('${options![index].name}',
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 12,
+                            fontFamily: 'Outfit',
+                            fontWeight: FontWeight.w300,
+                            height: 0,
+                            letterSpacing: -0.18))
+                  ]))));
+    }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(
-            options.length,
-            (index) => InkWell(
-                onTap: () {
-                  setState(() {
-                    options[index].value = !options[index].value;
-                  });
-                },
-                child: Column(children: [
+            4,
+            (index) => Column(children: [
                   Container(
                       padding: EdgeInsets.all(12),
-                      decoration: ShapeDecoration(
-                          color: options[index].value
-                              ? Theme.of(context).primaryColor
-                              : Color(
-                                  0xFFE8EAE9), // Theme.of(context).primaryColor,
-                          shape: CircleBorder()),
-                      child: SvgPicture.asset(options[index].icon,
-                          width: 24,
-                          height: 24,
-                          color: options[index].value
-                              ? Colors.white
-                              : Colors.black.withOpacity(0.25))),
+                      decoration: ShapeDecoration(shape: CircleBorder()),
+                      child: SkeletonComponent(width: 24, height: 24)),
                   SizedBox(height: 9),
-                  Text(options[index].name,
-                      style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 12,
-                          fontFamily: 'Outfit',
-                          fontWeight: FontWeight.w300,
-                          height: 0,
-                          letterSpacing: -0.18))
-                ]))));
+                  SkeletonComponent(height: 12, width: 40)
+                ])));
   }
 
   Widget payment_methode_widget() {
@@ -403,12 +443,4 @@ class _AddCommandeWidgetState extends State<AddCommandeWidget> {
           SvgPicture.asset('assets/icons/arrow-circle-down.svg')
         ]);
   }
-}
-
-class Option {
-  String icon;
-  bool value;
-  String name;
-
-  Option({required this.icon, required this.value, required this.name});
 }

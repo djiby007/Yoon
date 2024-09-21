@@ -1,12 +1,15 @@
 import 'dart:io';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter_client_mobile/src/core/local/local_storage.dart';
 import 'package:flutter_client_mobile/src/core/netwok/network_info.dart';
 import 'package:flutter_client_mobile/src/data/datasources/auth_datasource.dart';
 import 'package:flutter_client_mobile/src/data/datasources/customer_datasource.dart';
+import 'package:flutter_client_mobile/src/data/datasources/firebase_datasource.dart';
 import 'package:flutter_client_mobile/src/data/datasources/maps_datasource.dart';
 import 'package:flutter_client_mobile/src/data/datasources/ride_datasource.dart';
 import 'package:flutter_client_mobile/src/data/repositories/auth_repository_impl.dart';
@@ -15,6 +18,8 @@ import 'package:flutter_client_mobile/src/data/repositories/custom_repository_im
 import 'package:flutter_client_mobile/src/domaine/repositories/auth_repository.dart';
 import 'package:flutter_client_mobile/src/domaine/repositories/customer_repository.dart';
 import 'package:flutter_client_mobile/src/domaine/repositories/maps_repository.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/customer/add_favorite_places_usecase.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/customer/get_driver_ride_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/customer/get_favorite_places_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/customer/get_rewards_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_current_location_usecase.dart';
@@ -23,6 +28,8 @@ import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_place_detail
 import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_suggestions_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/otp_validation_usecase%20.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/retreive_user_connected_useCase.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/ride/add_trip_request_usecase.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/ride/get_ride_history_usecase%20copy.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/ride/get_ride_history_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/signin_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/user_update_usecase.dart';
@@ -41,6 +48,7 @@ Future<void> init() async {
   final sharedPreferences = await SharedPreferences.getInstance();
 
   sl.registerLazySingleton(() => sharedPreferences);
+  sl.registerLazySingleton(() => DeviceInfoPlugin());
   sl.registerLazySingleton<Dio>(() {
     var dio = Dio(BaseOptions(baseUrl: dotenv.get('APIURL')));
     (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
@@ -88,7 +96,9 @@ Future<void> init() async {
   sl.registerLazySingleton<PersonnalHttpClient<FirebaseStorage>>(
       () => FireStorage());
    */
+  final _firestore = FirebaseFirestore.instance;
   sl.registerLazySingleton<LocalStorage>(() => LocalStorage(sl()));
+  sl.registerLazySingleton<FirebaseFirestore>(() => _firestore);
 
   //! DataSource
   //* user
@@ -99,6 +109,7 @@ Future<void> init() async {
   sl.registerLazySingleton<RideDatasource>(() => RideDatasource(sl()));
   //* customer
   sl.registerLazySingleton<CustomerDatasource>(() => CustomerDatasource(sl()));
+  sl.registerLazySingleton<FirebaseDatasource>(() => FirebaseDatasource(sl()));
   //* Chat
   /* sl.registerLazySingleton<ChatDataSource>(() =>
       ChatDataSourceImpl(fireStore: sl(), fireStorage: sl(), httpClient: sl()));
@@ -117,7 +128,10 @@ Future<void> init() async {
   sl.registerLazySingleton<MapsRepository>(() => MapsRepositoryImpl(sl()));
   //* Ride
   sl.registerLazySingleton<CustomerRepository>(() => CustomerRepositoryImpl(
-      localStorage: sl(), rideDatasource: sl(), customerDatasource: sl()));
+      localStorage: sl(),
+      rideDatasource: sl(),
+      customerDatasource: sl(),
+      firebaseDatasource: sl()));
 
   //! UseCase
   //* user
@@ -134,10 +148,14 @@ Future<void> init() async {
 
   //* Ride
   sl.registerLazySingleton(() => GetRidePriceUsecase(sl()));
+  sl.registerLazySingleton(() => GetRideOptionsUsecase(sl()));
   sl.registerLazySingleton(() => GetRideHistoryUsecase(sl()));
+  sl.registerLazySingleton(() => AddTripRequestUsecase(sl()));
   //* Customer
+  sl.registerLazySingleton(() => AddFavoritePlacesUsecase(sl()));
   sl.registerLazySingleton(() => GetFavoritePlacesUsecase(sl()));
   sl.registerLazySingleton(() => GetRewardsUsecase(sl()));
+  sl.registerLazySingleton(() => GetDriverRideUsecase(sl()));
 
   //! Bloc
   sl.registerFactory(() => AuthenticateBloc(
@@ -145,5 +163,6 @@ Future<void> init() async {
   sl.registerFactory(() => RideBloc(
       getCurrentLocationUsecase: sl(),
       getPlaceDetailsUsecase: sl(),
-      getDirectionUsecase: sl()));
+      getDirectionUsecase: sl(),
+      addTripRequestUsecase: sl()));
 }

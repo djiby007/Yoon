@@ -15,11 +15,16 @@ class LoadDirectionEvent extends RideEvent {
 }
 
 class SetCommandeEvent extends RideEvent {
-  SetCommandeEvent({required this.price, required this.ordertype});
+  SetCommandeEvent(
+      {required this.price, required this.ordertype, required this.distance});
   String price;
   Ordertype ordertype;
+  num distance;
 }
 
 class AddCommandeEvent extends RideEvent {
-  AddCommandeEvent();
+  Trip trip;
+  List<RideOption> options;
+  
+  AddCommandeEvent({required this.trip, required this.options});
 }

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/src/presentation/components/avatar_component.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/driver_profil_widget.dart';
-import 'package:flutter_client_mobile/src/presentation/utils/utils_function.dart';
+import 'package:flutter_client_mobile/src/utils/utils_function.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sizer/sizer.dart';
 import 'package:timeline_tile/timeline_tile.dart';

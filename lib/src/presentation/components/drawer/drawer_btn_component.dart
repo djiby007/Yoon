@@ -13,8 +13,13 @@ class DrawerBtnComponent extends StatelessWidget {
         child: Container(
             margin: EdgeInsets.only(left: 16),
             padding: EdgeInsets.all(10),
-            decoration: ShapeDecoration(
-                color: Color(0xFF1C2240), shape: CircleBorder()),
+            decoration: ShapeDecoration(shadows: [
+              BoxShadow(
+                  offset: Offset(0.4, 0.4),
+                  color: Colors.black,
+                  blurRadius: 3,
+                  spreadRadius: 1)
+            ], color: Color(0xFF1C2240), shape: CircleBorder()),
             child: SvgPicture.asset('assets/icons/menu.svg')));
   }
 }

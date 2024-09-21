@@ -28,7 +28,7 @@ class FavBodyWidget extends StatelessWidget {
                 data.where((element) => element.label == 'OTHER').toList();
             return ListView(
                 padding:
-                    EdgeInsets.only(top: 152, left: 16, right: 16, bottom: 32),
+                    EdgeInsets.only(top: 152, left: 16, right: 16, bottom: 132),
                 children: [
                   FavHeader(home: home, work: work),
                   SizedBox(height: 60),
@@ -41,7 +41,7 @@ class FavBodyWidget extends StatelessWidget {
                           height: 0.04,
                           letterSpacing: -0.36)),
                   SizedBox(height: 24),
-                  PlacesListWidget(places: others)
+                  PlacesListWidget(places: others.first.places??[])
                 ]);
           }
           return Center(child: CircularProgressIndicator());

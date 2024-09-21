@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/payment/add_card_widget.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/payment/ui/payment_settings_ui.dart';
-import 'package:flutter_client_mobile/src/presentation/utils/utils_function.dart';
+import 'package:flutter_client_mobile/src/utils/utils_function.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sizer/sizer.dart';
 

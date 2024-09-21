@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_client_mobile/src/injection_container.dart';
+import 'package:flutter_client_mobile/src/utils/utils_function.dart';
 
 class AuthDatasource {
   Dio dio;
@@ -13,6 +15,7 @@ class AuthDatasource {
 
   Future<String> otpValidation(
       {required String phoneNumber, required String otpCode}) async {
+    dio.options.headers = await getDeviceInfo(sl());
     final response = await dio.post('/otp/validation',
         data: {"otpCode": "070121", "phoneNumber": phoneNumber});
     var json = response.data;

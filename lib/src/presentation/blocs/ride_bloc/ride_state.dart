@@ -10,31 +10,39 @@ final class RideInitial extends RideState {}
 final class RideLoadingState extends RideState {}
 
 final class DirectionLoadedState extends RideState {
-  DirectionLoadedState({required this.route, required this.destination});
+  DirectionLoadedState(
+      {required this.route, required this.destination, required this.origin});
   MapsRoute route;
   LatLng destination;
+  LatLng origin;
 }
 
 final class SettingDirectionState extends RideState {
   SettingDirectionState(
       {required this.route,
+      required this.origin,
       required this.destination,
-      this.price,
+      required this.price,
+      required this.distance,
       required this.ordertype});
   MapsRoute route;
+  LatLng origin;
   LatLng destination;
-  String? price;
+  String price;
+  num distance;
   Ordertype ordertype;
 }
 
 final class CommandenAddedState extends RideState {
   CommandenAddedState(
       {required this.route,
+      required this.trip,
       required this.destination,
-      this.price,
+      required this.price,
       required this.ordertype});
   MapsRoute route;
+  Trip trip;
   LatLng destination;
-  String? price;
+  String price;
   Ordertype ordertype;
 }

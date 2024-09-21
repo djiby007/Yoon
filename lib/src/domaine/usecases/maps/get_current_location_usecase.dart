@@ -8,7 +8,7 @@ class GetCurrentLocationUsecase {
     bool serviceEnabled;
     LocationPermission permission;
 
-    return LatLng(14.732301990257124, -17.286092752327104);
+
 
     /// Les services de localisation ne sont pas activés, ne pas continuer
     /// à demander la permission et informer l'utilisateur.
@@ -41,7 +41,7 @@ class GetCurrentLocationUsecase {
       desiredAccuracy: LocationAccuracy.high,
     );
     //print('Latitude: ${position.latitude}, Longitude: ${position.longitude}');
-
+    return LatLng(14.732301990257124, -17.286092752327104);
     return LatLng(position.latitude, position.longitude);
   }
 }
