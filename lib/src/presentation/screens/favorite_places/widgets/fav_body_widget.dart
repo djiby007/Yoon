@@ -41,6 +41,7 @@ class FavBodyWidget extends StatelessWidget {
                           height: 0.04,
                           letterSpacing: -0.36)),
                   SizedBox(height: 24),
+                  if(others.isNotEmpty)
                   PlacesListWidget(places: others.first.places??[])
                 ]);
           }

@@ -78,6 +78,7 @@ class RideBloc extends Bloc<RideEvent, RideState> {
         emit(CommandenAddedState(
             route: (state as SettingDirectionState).route,
             trip: r,
+            origin: (state as SettingDirectionState).origin,
             destination: (state as SettingDirectionState).destination,
             ordertype: (state as SettingDirectionState).ordertype,
             price: (state as SettingDirectionState).price));

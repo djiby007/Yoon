@@ -22,11 +22,11 @@ dependencies:
   internet_connection_checker: any #^2.0.0
   connectivity_plus: ^6.0.5
   flutter_bloc: ^8.1.2
-  get_it: ^7.2.0
+  get_it: ^8.0.0
   dio: ^5.6.0
   sizer: ^2.0.15
   animations: ^2.0.8
-  upgrader: ^10.2.0
+  upgrader: ^11.2.0
   flutter_google_places: ^0.3.0
   flutter_animate: ^4.5.0
   timeline_tile: ^2.0.0
@@ -43,10 +43,10 @@ dependencies:
 
   pinput: any
   permission_handler: any
-  flutter_local_notifications: ^17.1.0
+  flutter_local_notifications: ^17.2.3
   #geocoding: any
   geolocator: ^13.0.1
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.0
   google_maps_flutter: any
   custom_info_window: any
   #sliding_up_panel: ^2.0.0+1
@@ -64,6 +64,8 @@ dependencies:
   firebase_messaging: ^15.1.2
   flutter_background_service: ^5.0.10
   cloud_firestore: ^5.4.2
+  flutter_map_math: ^0.1.7
+  live_activities: ^1.9.5
   
   
 

@@ -1,15 +1,27 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:live_activities/live_activities.dart';
+import 'package:live_activities/models/live_activity_image.dart';
 
 class LiveDrivingCardWidget extends StatefulWidget {
-  const LiveDrivingCardWidget({super.key});
+  LiveDrivingCardWidget({
+    super.key,
+    required this.destination,
+    required this.currentPosition,
+  });
+  double destination;
+  double currentPosition;
 
   @override
   State<LiveDrivingCardWidget> createState() => _LiveDrivingCardWidgetState();
 }
 
 class _LiveDrivingCardWidgetState extends State<LiveDrivingCardWidget> {
+  final _liveActivitiesPlugin = LiveActivities();
+  String? activityId;
   final GlobalKey _roadKey = GlobalKey();
   final GlobalKey _carKey = GlobalKey();
   var min = 0.0;
@@ -25,6 +37,8 @@ class _LiveDrivingCardWidgetState extends State<LiveDrivingCardWidget> {
     max = 100;
     currentValue = 70;
     carWith = 48.0;
+    _liveActivitiesPlugin.init(appGroupId: "group.ClientMobile.LiveDriving");
+
     WidgetsBinding.instance.addPostFrameCallback((_) => getSizeAndPosition());
   }
 
@@ -36,9 +50,28 @@ class _LiveDrivingCardWidgetState extends State<LiveDrivingCardWidget> {
     //}
   }
 
+  updateActivity(
+      {required double destination, required double currentPostion}) async {
+    if (activityId == null)
+      activityId = await _liveActivitiesPlugin.createActivity({
+        'destination': destination,
+        'currentPostion': currentPostion,
+        //'logo': LiveActivityImageFromAsset('assets/images/logo.svg'),
+        'car': LiveActivityImageFromAsset('assets/images/driver_location.png'),
+      });
+    else
+      _liveActivitiesPlugin.updateActivity(activityId!,
+          {'destination': destination, 'currentPostion': currentPostion});
+  }
+
   @override
   Widget build(BuildContext context) {
-    var currentPosition = currentValue / max * roadWith;
+    //var currentPosition = currentValue / max * roadWith;
+    var currentPosition =
+        widget.currentPosition / widget.destination * roadWith;
+    if (currentPosition < carWith) currentPosition = carWith;
+
+    updateActivity(currentPostion: currentPosition, destination: roadWith);
     //TODO si currentPosition > 0 => montrer le temps d'arrivé
     //TODO si currentPosition = max => event to trackBloc pour noter le trip
     return Container(

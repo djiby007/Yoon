@@ -1,34 +1,34 @@
 // ignore_for_file: must_be_immutable
 
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui';
 import 'dart:ui' as ui;
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/firebase/firebase_user.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/firebase/firebase_user_status.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_current_location_usecase.dart';
 import 'package:flutter_client_mobile/src/injection_container.dart';
+import 'package:flutter_client_mobile/src/presentation/blocs/ride_bloc/ride_bloc.dart';
+import 'package:flutter_client_mobile/src/presentation/screens/home/bloc/track_ride_bloc/track_ride_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_map_math/flutter_geo_math.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 //import 'package:google_places_flutter/google_places_flutter.dart';
 
 class MapsWidget extends StatefulWidget {
-  LatLng currentLocation;
-  LatLng? destiantion;
-  final String polylinePoints;
-
-  MapsWidget(
-      {Key? key,
-      required this.currentLocation,
-      this.destiantion,
-      required this.polylinePoints})
-      : super(key: key);
+  MapsWidget({Key? key}) : super(key: key);
 
   @override
   State<MapsWidget> createState() => _MapsWidgetState();
 }
 
 class _MapsWidgetState extends State<MapsWidget> {
+  late FlutterMapMath flutterMapMath;
   GoogleMapController? mapController;
   final API_MAP_KEY = dotenv.get('API_MAP_KEY');
   PolylinePoints polylinePoints = PolylinePoints();
@@ -36,109 +36,219 @@ class _MapsWidgetState extends State<MapsWidget> {
   Map<PolylineId, Polyline> polylines = {};
   LatLng? origin;
   LatLng? destination;
+  FirebaseUser? driver;
   String distance = "";
   String duration = "";
 
   @override
   void initState() {
     super.initState();
-    updateAnimateToCurrentLocation();
+    flutterMapMath = FlutterMapMath();
+    getCurrentLocation();
+    updateRide();
+    driverPosition();
   }
 
   @override
   void didUpdateWidget(covariant MapsWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.destiantion != null) {
-      setState(() {
-        destination = widget.destiantion;
-      });
-      if (destination != null && origin != null) getDirections();
-    }
-
-    if (oldWidget.currentLocation != widget.currentLocation) {
-      updateAnimateToCurrentLocation();
-    }
-  }
-
-  void updateAnimateToCurrentLocation() async {
-    setState(() {
-      origin = widget.currentLocation;
-      Marker markerOrigin = Marker(
-          markerId: MarkerId('origin'),
-          icon: AssetMapBitmap('assets/icons/location.png'),
-          position: origin!);
-      markers[MarkerId('origin')] = markerOrigin;
-      mapController?.animateCamera(CameraUpdate.newLatLngZoom(origin!, 15));
-    });
   }
 
   void getDirections() async {
     if (origin == null || destination == null) return;
 
     List<LatLng> polylineCoordinates = [];
+    polylines = {};
+    markers = {};
 
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-        API_MAP_KEY,
-        PointLatLng(origin!.latitude, origin!.longitude),
-        PointLatLng(destination!.latitude, destination!.longitude),
-        travelMode: TravelMode.driving);
+    if (driver != null) {
+      if (driver!.status == FirebaseUserStatus.COMING) {
+        PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+            API_MAP_KEY,
+            PointLatLng(driver!.localisation!.latitude,
+                driver!.localisation!.longitude),
+            PointLatLng(origin!.latitude, origin!.longitude),
+            travelMode: TravelMode.driving);
 
-    if (result.points.isNotEmpty) {
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-    }
+        if (result.points.isNotEmpty) {
+          result.points.forEach((PointLatLng point) {
+            polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+          });
+        }
 
-    PolylineId id = PolylineId("poly");
-    Polyline polyline = Polyline(
-      polylineId: id,
-      color: Colors.blue,
-      points: polylineCoordinates,
-      width: 5,
-    );
+        PolylineId id = PolylineId("poly");
+        Polyline polyline = Polyline(
+          polylineId: id,
+          color: Colors.blue,
+          points: polylineCoordinates,
+          width: 5,
+        );
 
-    setState(() {
-      polylines[id] = polyline;
-    });
+        setState(() {
+          polylines[id] = polyline;
+        });
 
-    var response = await sl<Dio>(instanceName: 'Empty_DIO').get(
-        'https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin!.latitude},${origin!.longitude}&destinations=${destination!.latitude},${destination!.longitude}&key=$API_MAP_KEY');
-    var data = response.data;
+        if (polylineCoordinates.isNotEmpty) {
+          // marker of destination
+          /* final Uint8List markerIconDestination =
+          await getBytesFromAsset('assets/images/flutter.png', 100); */
+          //! Customer Location
+          Marker markerCustomer = Marker(
+              markerId: MarkerId('destination'),
+              icon: AssetMapBitmap('assets/icons/location.png'),
+              position: origin!);
+          markers[MarkerId('destination')] = markerCustomer;
+          //! Driver
+          Marker markerDriver = Marker(
+              markerId: MarkerId('driver'),
+              icon: AssetMapBitmap('assets/images/driver_location.png'),
+              position: LatLng(driver!.localisation!.latitude,
+                  driver!.localisation!.longitude));
+          markers[MarkerId('driver')] = markerDriver;
 
-    setState(() {
-      distance = data['rows'][0]['elements'][0]['distance']['text'];
-      duration = data['rows'][0]['elements'][0]['duration']['text'];
-    });
+          setState(() {
+            markers[MarkerId('driver')] = markerDriver;
+            markers[MarkerId('destination')] = markerCustomer;
+          });
+        }
 
-    if (polylineCoordinates.isNotEmpty) {
-      int middleIndex = (polylineCoordinates.length / 2).floor();
-      LatLng middlePoint = polylineCoordinates[middleIndex];
+        //if (origin != null && destination != null)
+      /*   mapController?.animateCamera(CameraUpdate.newLatLngBounds(
+            LatLngBounds(
+              southwest: origin!,
+              northeast: LatLng(driver!.localisation!.latitude,
+                  driver!.localisation!.longitude),
+            ),
+            100)); */
+      } else if (driver!.status == FirebaseUserStatus.DRIVING) {
+        PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+            API_MAP_KEY,
+            PointLatLng(driver!.localisation!.latitude,
+                driver!.localisation!.longitude),
+            PointLatLng(destination!.latitude, destination!.longitude),
+            travelMode: TravelMode.driving);
 
-      final Uint8List markerIcon = await getBytesFromCanvas(distance, duration);
+        if (result.points.isNotEmpty) {
+          result.points.forEach((PointLatLng point) {
+            polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+          });
+        }
 
-      Marker marker = Marker(
-        markerId: MarkerId('info'),
-        position: middlePoint,
-        icon: BitmapDescriptor.fromBytes(markerIcon),
+        PolylineId id = PolylineId("poly");
+        Polyline polyline = Polyline(
+          polylineId: id,
+          color: Colors.blue,
+          points: polylineCoordinates,
+          width: 5,
+        );
+
+        setState(() {
+          polylines[id] = polyline;
+        });
+
+        if (polylineCoordinates.isNotEmpty) {
+          // marker of destination
+          /* final Uint8List markerIconDestination =
+          await getBytesFromAsset('assets/images/flutter.png', 100); */
+          //! Customer Location
+          Marker markerDestination = Marker(
+              markerId: MarkerId('destination'),
+              icon: AssetMapBitmap('assets/icons/destination_location.png'),
+              position: destination!);
+          markers[MarkerId('destination')] = markerDestination;
+          //! Driver
+          Marker markerDriver = Marker(
+              markerId: MarkerId('driver'),
+              icon: AssetMapBitmap('assets/images/driver_location.png'),
+              position: LatLng(driver!.localisation!.latitude,
+                  driver!.localisation!.longitude));
+          markers[MarkerId('driver')] = markerDriver;
+
+          setState(() {
+            markers[MarkerId('driver')] = markerDriver;
+            markers[MarkerId('destination')] = markerDestination;
+          });
+        }
+
+        //if (origin != null && destination != null)
+     /*    mapController?.animateCamera(CameraUpdate.newLatLngBounds(
+            LatLngBounds(
+              southwest: destination!,
+              northeast: LatLng(driver!.localisation!.latitude,
+                  driver!.localisation!.longitude),
+            ),
+            100)); */
+      }
+    } else {
+      PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+          API_MAP_KEY,
+          PointLatLng(origin!.latitude, origin!.longitude),
+          PointLatLng(destination!.latitude, destination!.longitude),
+          travelMode: TravelMode.driving);
+
+      if (result.points.isNotEmpty) {
+        result.points.forEach((PointLatLng point) {
+          polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+        });
+      }
+
+      PolylineId id = PolylineId("poly");
+      Polyline polyline = Polyline(
+        polylineId: id,
+        color: Colors.blue,
+        points: polylineCoordinates,
+        width: 5,
       );
 
-      // marker of destination
-      /* final Uint8List markerIconDestination =
-          await getBytesFromAsset('assets/images/flutter.png', 100); */
-      Marker markerDestination = Marker(
-          markerId: MarkerId('destination'),
-          icon: AssetMapBitmap('assets/icons/myLocation.png'),
-          position: destination!);
+      setState(() {
+        polylines[id] = polyline;
+      });
+
+      var response = await sl<Dio>(instanceName: 'Empty_DIO').get(
+          'https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin!.latitude},${origin!.longitude}&destinations=${destination!.latitude},${destination!.longitude}&key=$API_MAP_KEY');
+      var data = response.data;
 
       setState(() {
-        markers[MarkerId('info')] = marker;
-        markers[MarkerId('destination')] = markerDestination;
+        distance = data['rows'][0]['elements'][0]['distance']['text'];
+        duration = data['rows'][0]['elements'][0]['duration']['text'];
       });
-    }
 
-    //if (origin != null && destination != null)
+      if (polylineCoordinates.isNotEmpty) {
+        int middleIndex = (polylineCoordinates.length / 2).floor();
+        LatLng middlePoint = polylineCoordinates[middleIndex];
+
+        final Uint8List markerIcon =
+            await getBytesFromCanvas(distance, duration);
+
+        Marker marker = Marker(
+          markerId: MarkerId('info'),
+          position: middlePoint,
+          icon: BitmapDescriptor.fromBytes(markerIcon),
+        );
+
+        // marker of destination
+        /* final Uint8List markerIconDestination =
+          await getBytesFromAsset('assets/images/flutter.png', 100); */
+        Marker markerDestination = Marker(
+            markerId: MarkerId('destination'),
+            icon: AssetMapBitmap('assets/icons/destination_location.png'),
+            position: destination!);
+
+        Marker markerOrigin = Marker(
+            markerId: MarkerId('origin'),
+            icon: AssetMapBitmap('assets/icons/location.png'),
+            position: origin!);
+
+        setState(() {
+          markers[MarkerId('origin')] = markerOrigin;
+          markers[MarkerId('info')] = marker;
+          markers[MarkerId('destination')] = markerDestination;
+        });
+      }
+
       mapController?.animateCamera(CameraUpdate.newLatLngBounds(
-          LatLngBounds(southwest: origin!, northeast: destination!), 100));
+          LatLngBounds(southwest: origin!, northeast: destination!), 110));
+    }
   }
 
   Future<Uint8List> getBytesFromCanvas(String distance, String duration) async {
@@ -189,28 +299,120 @@ class _MapsWidgetState extends State<MapsWidget> {
     return data!.buffer.asUint8List();
   }
 
+  getCurrentLocation() async {
+    //WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+    origin = (await sl<GetCurrentLocationUsecase>().call())!;
+    setState(() {});
+    print('initial $origin');
+    updateAnimateToCurrentLocation();
+    //});
+  }
+
+  void updateAnimateToCurrentLocation() async {
+    setState(() {
+      Marker markerOrigin = Marker(
+          markerId: MarkerId('origin'),
+          icon: AssetMapBitmap('assets/icons/location.png'),
+          position: origin!);
+      markers[MarkerId('origin')] = markerOrigin;
+      //driverPosition();
+      mapController?.animateCamera(CameraUpdate.newLatLngZoom(origin!, 15));
+    });
+  }
+
+  updateRide() {
+    context.read<RideBloc>().stream.listen(
+      (state) {
+        print(state);
+        if (state is DirectionLoadedState) {
+          origin = state.origin;
+          destination = state.destination;
+          setState(() {});
+          getDirections();
+        }
+        if (state is RideInitial) {
+          setState(() {
+            origin = null;
+            destination = null;
+          });
+        }
+      },
+    );
+  }
+
+  driverPosition() async {
+    context.read<TrackRideBloc>().stream.listen(
+      (state) {
+        if (state is WaitingDriver) {
+          state.driver.listen((event) {
+            driver = event;
+            if (event.status == FirebaseUserStatus.COMING) {
+              double distance = flutterMapMath.distanceBetween(
+                  origin!.latitude,
+                  origin!.longitude,
+                  event.localisation!.latitude,
+                  event.localisation!.longitude,
+                  "meters");
+              if (distance <= 100) {
+                //!TODO mettre à jour
+
+                //!TODO Afficher notification
+                print('est arrvié');
+              }
+
+              //TODO Drivier dois mettre à jour => DRIVING
+            } else if (event.status == FirebaseUserStatus.DRIVING) {
+              context.read<TrackRideBloc>().add(RideStartEvent());
+
+              //TODO Drivier dois mettre à jour => DRIVING
+            }
+            setState(() {});
+            getDirections();
+          });
+        } else if (state is TrackRideStart) {
+          state.driver.listen((event) {
+            driver = event;
+            if (event.status == FirebaseUserStatus.DRIVING) {
+              double distance = flutterMapMath.distanceBetween(
+                  destination!.latitude,
+                  destination!.longitude,
+                  event.localisation!.latitude,
+                  event.localisation!.longitude,
+                  "meters");
+              if (distance <= 100) {
+                //!TODO mettre à jour
+                //!TODO Afficher notification
+                print('client est arrvié');
+              }
+            } else if (event.status == FirebaseUserStatus.ARRIVE) {
+              //TODO Noter la course
+              //context.read<RideBloc>().add(const RideStartEvent());
+
+              //TODO Drivier dois mettre à jour => ARRIVE
+            }
+            setState(() {});
+            getDirections();
+          });
+        }
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          GoogleMap(
-            onMapCreated: (controller) {
-              mapController = controller;
-              if (origin != null) {
-                mapController
-                    ?.animateCamera(CameraUpdate.newLatLngZoom(origin!, 13));
-              }
-            },
-            initialCameraPosition:
-                CameraPosition(target: origin ?? LatLng(0, 0), zoom: 13),
-            polylines: Set<Polyline>.of(polylines.values),
-            markers: Set<Marker>.of(markers.values),
-            myLocationEnabled: true,
-            myLocationButtonEnabled: false,
-          ),
-        ],
-      ),
-    );
+    return GoogleMap(
+        onMapCreated: (controller) {
+          mapController = controller;
+          if (origin != null) {
+            mapController
+                ?.animateCamera(CameraUpdate.newLatLngZoom(origin!, 13));
+          }
+        },
+        initialCameraPosition:
+            CameraPosition(target: origin ?? LatLng(0, 0), zoom: 13),
+        polylines: Set<Polyline>.of(polylines.values),
+        markers: Set<Marker>.of(markers.values),
+        myLocationEnabled: true,
+        myLocationButtonEnabled: false);
   }
 }

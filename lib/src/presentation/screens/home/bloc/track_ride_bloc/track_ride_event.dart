@@ -9,3 +9,5 @@ class WaitDriverEvent extends TrackRideEvent {
   WaitDriverEvent(this.driverId);
   String driverId;
 }
+
+class RideStartEvent extends TrackRideEvent {}

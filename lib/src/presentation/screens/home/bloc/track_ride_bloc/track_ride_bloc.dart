@@ -11,6 +11,7 @@ class TrackRideBloc extends Bloc<TrackRideEvent, TrackRideState> {
   TrackRideBloc({required this.getDriverRideUsecase})
       : super(TrackRideInitial()) {
     on<WaitDriverEvent>(_onWaitDriverEvent);
+    on<RideStartEvent>(_onRideStartEvent);
   }
 
   _onWaitDriverEvent(
@@ -20,5 +21,12 @@ class TrackRideBloc extends Bloc<TrackRideEvent, TrackRideState> {
     result.fold((l) {}, (r) {
       emit(WaitingDriver(r));
     });
+  }
+
+  _onRideStartEvent(RideStartEvent event, Emitter<TrackRideState> emit) async {
+    if (state is WaitingDriver) {
+      var driverStream = (state as WaitingDriver).driver;
+      emit(TrackRideStart(driverStream));
+    }
   }
 }

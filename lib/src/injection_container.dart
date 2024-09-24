@@ -29,11 +29,13 @@ import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_suggestions_
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/otp_validation_usecase%20.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/retreive_user_connected_useCase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/ride/add_trip_request_usecase.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/ride/cancel_trip_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/ride/get_ride_history_usecase%20copy.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/ride/get_ride_history_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/signin_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/user_update_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/ride/get_ride_price_usecase.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/ride/rate_trip_usecase.dart';
 import 'package:flutter_client_mobile/src/presentation/blocs/authenticate_bloc/authenticate_bloc.dart';
 import 'package:flutter_client_mobile/src/presentation/blocs/ride_bloc/ride_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -151,6 +153,8 @@ Future<void> init() async {
   sl.registerLazySingleton(() => GetRideOptionsUsecase(sl()));
   sl.registerLazySingleton(() => GetRideHistoryUsecase(sl()));
   sl.registerLazySingleton(() => AddTripRequestUsecase(sl()));
+  sl.registerLazySingleton(() => RateTripUsecase(sl()));
+  sl.registerLazySingleton(() => CancelTripUsecase(sl()));
   //* Customer
   sl.registerLazySingleton(() => AddFavoritePlacesUsecase(sl()));
   sl.registerLazySingleton(() => GetFavoritePlacesUsecase(sl()));

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/ride.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/ride_option.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/trip/trip.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/trip/trip_rate.dart';
 
 class RideDatasource {
   Dio dio;
@@ -56,12 +57,10 @@ class RideDatasource {
     return Trip.fromJson(json);
   }
 
-  Future<List<RideOption>> rateTrip(token) async {
+  Future<bool> rateTrip(token, TripRate tripRate) async {
     dio.options.headers['Authorization'] = 'Bearer $token';
 
-    final response = await dio.post('/trip/request/rate', data: {});
-    var json = response.data;
-    return List<RideOption>.from(
-        (json['options'] as List).map((e) => RideOption.fromJson(e)));
+    final response = await dio.post('/trip/rate', data: tripRate.toJson());
+    return response.statusCode == 200 || response.statusCode == 201;
   }
 }

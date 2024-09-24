@@ -7,6 +7,7 @@ import 'package:flutter_client_mobile/src/domaine/entities/place/place_type.dart
 import 'package:flutter_client_mobile/src/domaine/entities/ride.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/ride_option.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/trip/trip.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/trip/trip_rate.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 abstract class CustomerRepository {
@@ -23,5 +24,7 @@ abstract class CustomerRepository {
       {required num distance, required Ordertype orderType});
   Future<Either<Failure, Trip>> addTripRequest(
       {required Trip trip, required List<RideOption> options});
+  Future<Either<Failure, bool>> rateTrip(TripRate tripRate);
+  Future<Either<Failure, bool>> cancelTrip(String tripId);
   Either<Failure, Stream<FirebaseUser>> getDriverRide(String id);
 }

@@ -22,22 +22,22 @@ class _TripWidgetState extends State<TripWidget> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<TrackRideBloc, TrackRideState>(
-      builder: (context, state) {
-        if (state is TrackRideInitial) {
-          WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-            Future.delayed(
-                Duration(seconds: 3),
-                () => context
-                    .read<TrackRideBloc>()
-                    .add(WaitDriverEvent('221778218837')));
-          });
-        }
-        if (state is TrackRideStart) return LiveActivityWidget();
-        //TODO si state = end => noter la course
+        builder: (context, state) {
+          print(state);
+          if (state is TrackRideInitial) {
+            WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+              Future.delayed(
+                  Duration(seconds: 3),
+                  () => context
+                      .read<TrackRideBloc>()
+                      .add(WaitDriverEvent('221778218837')));
+            });
+          }
+          if (state is TrackRideStart) return LiveActivityWidget();
+          //TODO si state = end => noter la course
 
-        return FinalCommandeWidget();
-      },
-      listener: (context, state) {},
-    );
+          return FinalCommandeWidget();
+        },
+        listener: (context, state) {});
   }
 }

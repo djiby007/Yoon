@@ -37,12 +37,14 @@ final class CommandenAddedState extends RideState {
   CommandenAddedState(
       {required this.route,
       required this.trip,
+      required this.origin,
       required this.destination,
       required this.price,
       required this.ordertype});
   MapsRoute route;
   Trip trip;
   LatLng destination;
+  LatLng origin;
   String price;
   Ordertype ordertype;
 }

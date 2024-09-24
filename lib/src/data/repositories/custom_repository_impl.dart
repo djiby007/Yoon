@@ -12,6 +12,7 @@ import 'package:flutter_client_mobile/src/domaine/entities/place/place_type.dart
 import 'package:flutter_client_mobile/src/domaine/entities/ride.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/ride_option.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/trip/trip.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/trip/trip_rate.dart';
 import 'package:flutter_client_mobile/src/domaine/repositories/customer_repository.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -150,6 +151,43 @@ class CustomerRepositoryImpl extends CustomerRepository {
       trip.options = options.map((e) => e.code).join(',');
 
       var results = await rideDatasource.addTripRequest(token, trip);
+
+      return Right(results);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) {
+        print('unAuth');
+      }
+      //      var json = e.response;
+      return Left(AuthFailure('error'));
+    } catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, bool>> cancelTrip(String tripId) async {
+    try {
+      var token = localStorage.getToken();
+      var results = await rideDatasource.cancelTrip(token, tripId);
+
+      return Right(results);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) {
+        print('unAuth');
+      }
+      //      var json = e.response;
+      return Left(AuthFailure('error'));
+    } catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, bool>> rateTrip(TripRate tripRate) async {
+    try {
+      var token = localStorage.getToken();
+
+      var results = await rideDatasource.rateTrip(token, tripRate);
 
       return Right(results);
     } on DioException catch (e) {
