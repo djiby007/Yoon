@@ -50,7 +50,7 @@ class _HomeWidgetState extends State<HomeWidget> {
     return DraggableScrollableSheet(
         minChildSize: 0.25,
         initialChildSize: 0.47,
-        maxChildSize: 0.9,
+        maxChildSize: 0.83,
         builder: (context, scrollController) => Container(
             clipBehavior: Clip.antiAlias,
             padding: EdgeInsets.only(top: 24, bottom: 16, left: 7, right: 7),

@@ -38,19 +38,34 @@ class _SearchWidgetState extends State<SearchWidget> {
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
         minChildSize: 0.3,
-        initialChildSize: 0.6,
-        maxChildSize: 0.83,
+        initialChildSize: 0.4,
+        maxChildSize: 0.7,
         builder: (context, scrollController) => Container(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.paddingOf(context).bottom + 5),
+            //padding: EdgeInsets.only(),
+            //         padding: EdgeInsets.only(top: 24, bottom: 16, left: 7, right: 7),
+            margin: EdgeInsets.only(left: 16, right: 16, bottom: 24),
+            decoration: BoxDecoration(
+                //  color: Colors.red,
+                borderRadius: BorderRadius.circular(20),
+                border: Border(
+                    bottom: BorderSide(
+                        width: 1, color: Theme.of(context).primaryColor)),
+                boxShadow: [
+                  BoxShadow(
+                      color: Color(0x0A000000),
+                      blurRadius: 32,
+                      offset: Offset(0, 0),
+                      spreadRadius: 4)
+                ]),
             alignment: Alignment.bottomCenter,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: SingleChildScrollView(
                   controller: scrollController,
+                  physics: ClampingScrollPhysics(),
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.only(left: 16, right: 16),
+                  //padding: EdgeInsets.only(left: 16, right: 16),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -62,7 +77,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                             padding: EdgeInsets.only(
                                 top: 30, bottom: 18, right: 16, left: 16),
                             /* margin: EdgeInsets.only(
-                          bottom: MediaQuery.paddingOf(context).bottom + 5), */
+                            bottom: MediaQuery.paddingOf(context).bottom + 5), */
                             decoration: ShapeDecoration(
                                 color: Colors.white,
                                 shape: RoundedRectangleBorder(
@@ -81,7 +96,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                               InputComponent(
                                   autofocus: true,
                                   textEditingController: _searchCtrl,
-                                  hinText: 'Où allez-vous ?',
+                                  hinText: 'Adresse de Destination',
                                   sufixIcon: SvgPicture.asset(
                                       'assets/icons/search.svg',
                                       width: 24)),
@@ -124,7 +139,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                         });
                                   })
                             ]))
-                      ]))
+                      ])),
             )));
   }
 

@@ -47,9 +47,11 @@ void onStart(ServiceInstance service) async {
     service.on('setAsBackground').listen((event) {
       service.setAsBackgroundService();
       print('background');
-      flutterLocalNotificationsPlugin.show(1, 'Prise de médicament',
-          'Il est l\'heure de prendre soin de vous', notificationDetails(),
-          payload: jsonEncode(event));
+      if (event != null) {
+        flutterLocalNotificationsPlugin.show(
+            1, event['title'], event['body'], notificationDetails(),
+            payload: event['data'] != null ? jsonEncode(event['data']) : null);
+      }
     });
   } else {
     service.on('setAsForground').listen((event) {
@@ -57,9 +59,11 @@ void onStart(ServiceInstance service) async {
     });
     service.on('setAsBackground').listen((event) {
       print('background');
-      flutterLocalNotificationsPlugin.show(1, 'Prise de médicament',
-          'Il est l\'heure de prendre soin de vous', notificationDetails(),
-          payload: jsonEncode(event));
+      if (event != null) {
+        flutterLocalNotificationsPlugin.show(
+            1, event['title'], event['body'], notificationDetails(),
+            payload: event['data'] != null ? jsonEncode(event['data']) : null);
+      }
     });
   }
   service.on('stopService').listen((event) {
@@ -67,7 +71,7 @@ void onStart(ServiceInstance service) async {
     service.stopSelf();
   });
 
-  service.invoke('getPills');
+  service.invoke('rideSerice');
 
 /*   Timer.periodic(const Duration(seconds: 2), (timer) async {
     /* if (service is AndroidServiceInstance) {

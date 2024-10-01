@@ -24,6 +24,7 @@ import 'package:flutter_client_mobile/src/domaine/usecases/customer/get_favorite
 import 'package:flutter_client_mobile/src/domaine/usecases/customer/get_rewards_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_current_location_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_direction_usecase.dart';
+import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_my_location_stream_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_place_details_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/maps/get_suggestions_usecase.dart';
 import 'package:flutter_client_mobile/src/domaine/usecases/auth/otp_validation_usecase%20.dart';
@@ -144,6 +145,7 @@ Future<void> init() async {
 
   //* Maps
   sl.registerLazySingleton(() => GetCurrentLocationUsecase());
+  sl.registerLazySingleton(() => GetMyLocationStreamUsecase());
   sl.registerLazySingleton(() => GetSuggestionsUsecase(sl()));
   sl.registerLazySingleton(() => GetPlaceDetailsUsecase(sl()));
   sl.registerLazySingleton(() => GetDirectionUsecase(sl()));

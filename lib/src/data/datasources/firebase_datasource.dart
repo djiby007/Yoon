@@ -38,6 +38,7 @@ class FirebaseDatasource {
       handleData:
           (DocumentSnapshot<Map<String, dynamic>> data, EventSink<T> sink) {
         var json = {'id': data.id, 'data': data.data()};
+        print(json['data']);
         sink.add(fromJson(json));
       },
     );

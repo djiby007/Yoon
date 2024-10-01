@@ -1,5 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_client_mobile/src/domaine/entities/firebase/firebase_user_status.dart';
 import 'package:flutter_client_mobile/src/injection_container.dart';
 import 'package:flutter_client_mobile/src/presentation/blocs/ride_bloc/ride_bloc.dart';
 import 'package:flutter_client_mobile/src/presentation/components/drawer/drawer_menu_component.dart';
@@ -13,6 +16,7 @@ import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/home
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/maps_widget.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/trip/trip_widget.dart';
 import 'package:flutter_client_mobile/src/utils/background_service.dart';
+import 'package:flutter_map_math/flutter_geo_math.dart';
 
 class HomeUI extends StatefulWidget {
   const HomeUI({super.key});
@@ -23,10 +27,12 @@ class HomeUI extends StatefulWidget {
 
 class _HomeUIState extends State<HomeUI> {
   late TrackRideBloc trackRideBloc;
+
   @override
   void initState() {
     super.initState();
-    trackRideBloc = TrackRideBloc(getDriverRideUsecase: sl());
+    trackRideBloc = TrackRideBloc(
+        dio: sl<Dio>(instanceName: 'Empty_DIO'), getDriverRideUsecase: sl());
     initialize_bg_Service();
   }
 

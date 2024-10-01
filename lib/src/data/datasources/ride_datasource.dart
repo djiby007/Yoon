@@ -23,7 +23,6 @@ class RideDatasource {
     final response =
         await dio.get('/price?distance=$distance&orderType=$orderType');
     var json = response.data;
-    print(json);
     return json['price'].toString();
   }
 
@@ -46,14 +45,13 @@ class RideDatasource {
 
   Future<Trip> addTripRequest(token, Trip trip) async {
     dio.options.headers['Authorization'] = 'Bearer $token';
-    print(trip.toJson());
+
     final response = await dio.post('/trip/request', data: {
       ...trip.toJson(),
       "pickupAddress": "123 Market St, San Francisco, CA 94105",
       "dropOffAddress": "456 Elm St, San Francisco, CA 94109",
     });
     var json = response.data;
-    print(json);
     return Trip.fromJson(json);
   }
 

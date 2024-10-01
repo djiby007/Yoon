@@ -40,8 +40,6 @@ class CustomerDatasource {
     final response = await dio.get('/customer/rewards');
     var json = response.data;
 
-    print(json);
-
     return json['totalReward'];
   }
 }

@@ -6,8 +6,9 @@ part of 'track_ride_bloc.dart';
 sealed class TrackRideEvent {}
 
 class WaitDriverEvent extends TrackRideEvent {
-  WaitDriverEvent(this.driverId);
+  WaitDriverEvent({required this.driverId, required this.origin});
   String driverId;
+  LatLng origin;
 }
 
 class RideStartEvent extends TrackRideEvent {}

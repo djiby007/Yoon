@@ -41,7 +41,6 @@ class RideBloc extends Bloc<RideEvent, RideState> {
     emit(RideLoadingState());
 
     LatLng? myLocation =
-        //LatLng(14.7226588, -17.467538); //
         await getCurrentLocationUsecase();
 
     var result = await getPlaceDetailsUsecase(event.placeId);

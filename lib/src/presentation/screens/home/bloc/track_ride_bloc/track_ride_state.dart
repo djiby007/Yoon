@@ -11,7 +11,8 @@ final class TrackRideLoading extends TrackRideState {}
 
 final class WaitingDriver extends TrackRideState {
   Stream<FirebaseUser> driver;
-  WaitingDriver(this.driver);
+  Stream durationStream;
+  WaitingDriver({required this.driver, required this.durationStream});
 }
 
 final class TrackRideStart extends TrackRideState {

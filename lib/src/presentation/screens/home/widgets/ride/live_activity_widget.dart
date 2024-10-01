@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_client_mobile/src/domaine/entities/firebase/firebase_user.dart';
-import 'package:flutter_client_mobile/src/domaine/entities/firebase/firebase_user_status.dart';
 import 'package:flutter_client_mobile/src/presentation/blocs/ride_bloc/ride_bloc.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/bloc/track_ride_bloc/track_ride_bloc.dart';
 import 'package:flutter_client_mobile/src/presentation/screens/home/widgets/ride/live_driving_card_widget.dart';
@@ -30,12 +29,12 @@ class _LiveActivityWidgetState extends State<LiveActivityWidget> {
   Widget build(BuildContext context) {
     var trackState = (context.read<TrackRideBloc>().state as TrackRideStart);
     var rideState = (context.read<RideBloc>().state as CommandenAddedState);
-    var origin = rideState.origin; //TODO Rajouter origin dans le sate
+    var origin = rideState.origin;
     var destination = rideState.destination;
     return DraggableScrollableSheet(
       minChildSize: 0.4,
       initialChildSize: 0.6,
-      maxChildSize: 0.9,
+      maxChildSize: 0.8,
       builder: (context, scrollController) => StreamBuilder<FirebaseUser>(
           stream: trackState.driver,
           builder: (context, snapshot) {

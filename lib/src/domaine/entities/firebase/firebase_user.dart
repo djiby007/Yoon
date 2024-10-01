@@ -7,6 +7,7 @@ class FirebaseUser {
   String? id;
   String name;
   String phone;
+  num direction;
   FirebaseUserType type;
   FirebaseUserStatus status;
   GeoPoint? localisation;
@@ -18,6 +19,7 @@ class FirebaseUser {
     required this.phone,
     required this.type,
     required this.status,
+    this.direction = 0.0,
     this.localisation,
     this.pushToken,
   });
@@ -27,6 +29,7 @@ class FirebaseUser {
         name: json['data']["name"],
         phone: json['data']["phone"],
         localisation: json['data']["localisation"],
+        direction: json['data']["direction"],
         pushToken: json['data']["push_token"],
         type: FirebaseUserType.fromJson(json['data']["type"]),
         status: FirebaseUserStatus.fromJson(json['data']["status"]),

@@ -47,221 +47,242 @@ class _AddCommandeWidgetState extends State<AddCommandeWidget> {
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
         minChildSize: 0.3,
-        initialChildSize: 0.6,
-        maxChildSize: 0.9,
+        initialChildSize: 0.75,
+        maxChildSize: 0.75,
         builder: (context, scrollController) => Container(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.paddingOf(context).bottom + 5),
-            alignment: Alignment.bottomCenter,
-            child: SingleChildScrollView(
-                controller: scrollController,
-                padding: EdgeInsets.only(left: 16, right: 16),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      BackBtnComponent(
-                          callback: () =>
-                              context.read<RideBloc>().add(RideInitEvent())),
-                      SizedBox(height: 12),
-                      BlocConsumer<RideBloc, RideState>(
-                          listener: (context, state) {
-                        // TODO: implement listener
-                      }, builder: (context, state) {
-                        var realState = state as SettingDirectionState;
-                        return Container(
-                            clipBehavior: Clip.antiAlias,
-                            padding: EdgeInsets.only(
-                                bottom: 18, left: 16, right: 16, top: 6),
-                            /* margin: EdgeInsets.only(
-                                            bottom: MediaQuery.paddingOf(context).bottom + 5), */
-                            decoration: ShapeDecoration(
-                                color: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                    side: BorderSide(
-                                        width: 1,
-                                        color: Theme.of(context).primaryColor),
-                                    borderRadius: BorderRadius.circular(20)),
-                                shadows: [
-                                  BoxShadow(
-                                      color: Color(0x0A000000),
-                                      blurRadius: 32,
-                                      offset: Offset(0, 0),
-                                      spreadRadius: 4)
-                                ]),
-                            child: Column(children: [
-                              Container(
-                                  width: 44,
-                                  height: 4,
-                                  decoration: ShapeDecoration(
-                                      color: Color(0xFFD7D7D7),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(20)))),
-                              SizedBox(height: 13),
-                              //! Header
-                              Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Container(
-                                        padding: EdgeInsets.all(12),
-                                        decoration: ShapeDecoration(
-                                            color: Color(0xB2E8F2FE),
-                                            shape: CircleBorder()),
-                                        child: SvgPicture.asset(
-                                            'assets/logo/Calque_1.svg')),
-                                    Text(
-                                        '${realState.ordertype == Ordertype.RIDE ? 'Véhicule' : 'Scooter'} Yoon',
-                                        style: TextStyle(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .secondary,
-                                            fontSize: 20,
-                                            fontFamily: 'Outfit',
-                                            fontWeight: FontWeight.w600,
-                                            height: 0.07,
-                                            letterSpacing: -0.30)),
-                                    Text.rich(TextSpan(children: [
-                                      TextSpan(
-                                          text: '${realState.price} ',
-                                          style: TextStyle(
-                                              color: Color(0xFF00A0FF),
-                                              fontSize: 24,
-                                              fontFamily: 'Outfit',
-                                              fontWeight: FontWeight.w800,
-                                              height: 0.05,
-                                              letterSpacing: -0.36)),
-                                      TextSpan(
-                                          text: 'FCFA',
-                                          style: TextStyle(
-                                              color: Color(0xFF00A0FF),
-                                              fontSize: 14,
-                                              fontFamily: 'Outfit',
-                                              fontWeight: FontWeight.w800,
-                                              height: 0.13,
-                                              letterSpacing: -0.21))
-                                    ]))
+            margin: EdgeInsets.only(left: 16, right: 16),
+            decoration: BoxDecoration(
+                //  color: Colors.red,
+                borderRadius: BorderRadius.circular(20),
+                border: Border(
+                    bottom: BorderSide(
+                        width: 1, color: Theme.of(context).primaryColor)),
+                boxShadow: [
+                  BoxShadow(
+                      color: Color(0x0A000000),
+                      blurRadius: 32,
+                      offset: Offset(0, 0),
+                      spreadRadius: 4)
+                ]),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: SingleChildScrollView(
+                  controller: scrollController,
+                  physics: const ClampingScrollPhysics(),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        BackBtnComponent(
+                            callback: () =>
+                                context.read<RideBloc>().add(RideInitEvent())),
+                        SizedBox(height: 12),
+                        BlocConsumer<RideBloc, RideState>(
+                            listener: (context, state) {
+                          // TODO: implement listener
+                        }, builder: (context, state) {
+                          var realState = state as SettingDirectionState;
+                          return Container(
+                              clipBehavior: Clip.antiAlias,
+                              padding: EdgeInsets.only(
+                                  bottom: 18, left: 16, right: 16, top: 6),
+                              /* margin: EdgeInsets.only(
+                                              bottom: MediaQuery.paddingOf(context).bottom + 5), */
+                              decoration: ShapeDecoration(
+                                  color: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                      side: BorderSide(
+                                          width: 1,
+                                          color:
+                                              Theme.of(context).primaryColor),
+                                      borderRadius: BorderRadius.circular(20)),
+                                  shadows: [
+                                    BoxShadow(
+                                        color: Color(0x0A000000),
+                                        blurRadius: 32,
+                                        offset: Offset(0, 0),
+                                        spreadRadius: 4)
                                   ]),
-                              SizedBox(height: 12.74),
-                              Divider(),
-                              SizedBox(height: 27.26),
-                              //! Content
-                              realState.ordertype == Ordertype.RIDE
-                                  ? rideSettingsWidget()
-                                  : deliveryContentWidget(),
-                              SizedBox(height: 18),
-                              Divider(),
-                              SizedBox(height: 18),
-                              if (!paymentMethod)
-                                //! Payement
-                                Row(children: [
-                                  Expanded(
-                                      child: GestureDetector(
-                                    onTap: () => showModalTransparent(
-                                        context: context,
-                                        height: 75.h,
-                                        child: PaymentMethodeWidget()),
-                                    child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: 20, horizontal: 8.74),
-                                        decoration: ShapeDecoration(
-                                            color: Color(0xFFFACC2C),
-                                            shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(20))),
-                                        child: Row(children: [
-                                          SvgPicture.asset(
-                                              'assets/icons/card-add.svg'),
-                                          SizedBox(width: 8),
-                                          Expanded(
-                                              child: Text(
-                                                  'Ajouter un moyen de paiement',
-                                                  style: TextStyle(
-                                                      color: Color(0xFF1C2240),
-                                                      fontSize: 12,
-                                                      fontFamily: 'Outfit',
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      height: 0,
-                                                      letterSpacing: 0.25)))
-                                        ])),
-                                  )),
-                                  SizedBox(width: 20),
-                                  Expanded(
-                                      child: GestureDetector(
-                                          onTap: () async {
-                                            var result = await showModal(
-                                                context: context,
-                                                child: SelectContactWidget());
+                              child: Column(children: [
+                                Container(
+                                    width: 44,
+                                    height: 4,
+                                    decoration: ShapeDecoration(
+                                        color: Color(0xFFD7D7D7),
+                                        shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(20)))),
+                                SizedBox(height: 13),
+                                //! Header
+                                Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Container(
+                                          padding: EdgeInsets.all(12),
+                                          decoration: ShapeDecoration(
+                                              color: Color(0xB2E8F2FE),
+                                              shape: CircleBorder()),
+                                          child: SvgPicture.asset(
+                                              'assets/logo/Calque_1.svg')),
+                                      Text(
+                                          '${realState.ordertype == Ordertype.RIDE ? 'Véhicule' : 'Scooter'} Yoon',
+                                          style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .secondary,
+                                              fontSize: 20,
+                                              fontFamily: 'Outfit',
+                                              fontWeight: FontWeight.w600,
+                                              height: 0.07,
+                                              letterSpacing: -0.30)),
+                                      Text.rich(TextSpan(children: [
+                                        TextSpan(
+                                            text: '${realState.price} ',
+                                            style: TextStyle(
+                                                color: Color(0xFF00A0FF),
+                                                fontSize: 24,
+                                                fontFamily: 'Outfit',
+                                                fontWeight: FontWeight.w800,
+                                                height: 0.05,
+                                                letterSpacing: -0.36)),
+                                        TextSpan(
+                                            text: 'FCFA',
+                                            style: TextStyle(
+                                                color: Color(0xFF00A0FF),
+                                                fontSize: 14,
+                                                fontFamily: 'Outfit',
+                                                fontWeight: FontWeight.w800,
+                                                height: 0.13,
+                                                letterSpacing: -0.21))
+                                      ]))
+                                    ]),
+                                SizedBox(height: 12.74),
+                                Divider(),
+                                SizedBox(height: 27.26),
+                                //! Content
+                                realState.ordertype == Ordertype.RIDE
+                                    ? rideSettingsWidget()
+                                    : deliveryContentWidget(),
+                                SizedBox(height: 18),
+                                Divider(),
+                                SizedBox(height: 18),
+                                if (!paymentMethod)
+                                  //! Payement
+                                  Row(children: [
+                                    Expanded(
+                                        child: GestureDetector(
+                                      onTap: () => showModalTransparent(
+                                          context: context,
+                                          height: 75.h,
+                                          child: PaymentMethodeWidget()),
+                                      child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: 20, horizontal: 8.74),
+                                          decoration: ShapeDecoration(
+                                              color: Color(0xFFFACC2C),
+                                              shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          20))),
+                                          child: Row(children: [
+                                            SvgPicture.asset(
+                                                'assets/icons/card-add.svg'),
+                                            SizedBox(width: 8),
+                                            Expanded(
+                                                child: Text(
+                                                    'Ajouter un moyen de paiement',
+                                                    style: TextStyle(
+                                                        color:
+                                                            Color(0xFF1C2240),
+                                                        fontSize: 12,
+                                                        fontFamily: 'Outfit',
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        height: 0,
+                                                        letterSpacing: 0.25)))
+                                          ])),
+                                    )),
+                                    SizedBox(width: 20),
+                                    Expanded(
+                                        child: GestureDetector(
+                                            onTap: () async {
+                                              await showModal(
+                                                  context: context,
+                                                  child: SelectContactWidget());
 
-                                            //if (result)
-                                            showDialog(
-                                                context: context,
-                                                builder: (context) =>
-                                                    PaymentOrderDialog());
-                                          },
-                                          child: Container(
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: 20,
-                                                  horizontal: 8.74),
-                                              decoration: ShapeDecoration(
-                                                  color: Color(0xFF15CF74),
-                                                  shape: RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              20))),
-                                              child: Row(children: [
-                                                SvgPicture.asset(
-                                                    'assets/icons/wallet.svg'),
-                                                SizedBox(width: 8),
-                                                Expanded(
-                                                    child: Text(
-                                                        'Demander à un autre de payer',
-                                                        style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 12,
-                                                            fontFamily:
-                                                                'Outfit',
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            height: 0,
-                                                            letterSpacing:
-                                                                0.25)))
-                                              ]))))
-                                ]),
-                              if (paymentMethod) payment_methode_widget(),
-                              SizedBox(height: 15),
-                              GestureDetector(
-                                  onTap: () => context.read<RideBloc>().add(AddCommandeEvent(
-                                      options: optionsSelected,
-                                      trip: Trip(
-                                          pickupLatitude:
-                                              realState.origin.latitude,
-                                          pickupLongitude:
-                                              realState.origin.longitude,
-                                          dropOffLatitude:
-                                              realState.destination.latitude,
-                                          dropOffLongitude:
-                                              realState.destination.longitude,
-                                          distance:
-                                              realState.distance.toDouble(),
-                                          price: double.parse(realState.price),
-                                          type: realState.ordertype.name,
-                                          packageDescription:
-                                              'Standard package'))),
-                                  child: Container(
-                                      height: 50,
-                                      alignment: Alignment.center,
-                                      decoration: ShapeDecoration(
-                                          color: Color(0xFF1C2240),
-                                          shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(90))),
-                                      child: Text('Continuer Yoon', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 18, fontFamily: 'Outfit', fontWeight: FontWeight.w400, height: 0, letterSpacing: -0.27))))
-                            ]));
-                      })
-                    ]))));
+                                              //if (result)
+                                              showDialog(
+                                                  context: context,
+                                                  builder: (context) =>
+                                                      PaymentOrderDialog());
+                                            },
+                                            child: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 20,
+                                                    horizontal: 8.74),
+                                                decoration: ShapeDecoration(
+                                                    color: Color(0xFF15CF74),
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        20))),
+                                                child: Row(children: [
+                                                  SvgPicture.asset(
+                                                      'assets/icons/wallet.svg'),
+                                                  SizedBox(width: 8),
+                                                  Expanded(
+                                                      child: Text(
+                                                          'Demander à un autre de payer',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  Colors.white,
+                                                              fontSize: 12,
+                                                              fontFamily:
+                                                                  'Outfit',
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                              height: 0,
+                                                              letterSpacing:
+                                                                  0.25)))
+                                                ]))))
+                                  ]),
+                                if (paymentMethod) payment_methode_widget(),
+                                SizedBox(height: 15),
+                                GestureDetector(
+                                    onTap: () => context.read<RideBloc>().add(AddCommandeEvent(
+                                        options: optionsSelected,
+                                        trip: Trip(
+                                            pickupLatitude:
+                                                realState.origin.latitude,
+                                            pickupLongitude:
+                                                realState.origin.longitude,
+                                            dropOffLatitude:
+                                                realState.destination.latitude,
+                                            dropOffLongitude:
+                                                realState.destination.longitude,
+                                            distance:
+                                                realState.distance.toDouble(),
+                                            price:
+                                                double.parse(realState.price),
+                                            type: realState.ordertype.name,
+                                            packageDescription:
+                                                'Standard package'))),
+                                    child: Container(
+                                        height: 50,
+                                        alignment: Alignment.center,
+                                        decoration: ShapeDecoration(
+                                            color: Color(0xFF1C2240),
+                                            shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.circular(90))),
+                                        child: Text('Commander Yoon', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 18, fontFamily: 'Outfit', fontWeight: FontWeight.w400, height: 0, letterSpacing: -0.27))))
+                              ]));
+                        })
+                      ])),
+            )));
   }
 
   Widget rideSettingsWidget() {
