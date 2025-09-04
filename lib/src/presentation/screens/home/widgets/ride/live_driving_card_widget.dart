@@ -4,7 +4,6 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:live_activities/live_activities.dart';
-import 'package:live_activities/models/live_activity_image.dart';
 
 class LiveDrivingCardWidget extends StatefulWidget {
   LiveDrivingCardWidget({
@@ -52,16 +51,20 @@ class _LiveDrivingCardWidgetState extends State<LiveDrivingCardWidget> {
 
   updateActivity(
       {required double destination, required double currentPostion}) async {
-    if (activityId == null)
-      activityId = await _liveActivitiesPlugin.createActivity({
+    if (activityId == null) {
+      // Updated API for live_activities v2.0+
+      final activityModel = {
         'destination': destination,
         'currentPostion': currentPostion,
-        //'logo': LiveActivityImageFromAsset('assets/images/logo.svg'),
-        'car': LiveActivityImageFromAsset('assets/images/driver_location.png'),
-      });
-    else
+        //'logo': 'assets/images/logo.svg',
+        'car': 'assets/images/driver_location.png',
+      };
+      activityId = await _liveActivitiesPlugin.createActivity(
+          'driver_location', activityModel);
+    } else {
       _liveActivitiesPlugin.updateActivity(activityId!,
           {'destination': destination, 'currentPostion': currentPostion});
+    }
   }
 
   @override

@@ -18,7 +18,7 @@ Future initLocalNotifications() async {
     requestAlertPermission: true,
     requestBadgePermission: true,
     requestSoundPermission: true,
-    onDidReceiveLocalNotification: (id, title, body, payload) async {},
+    // onDidReceiveLocalNotification removed in flutter_local_notifications v18.0+
   );
 
   var initializationSettings = InitializationSettings(
